@@ -5,6 +5,45 @@
 - 시작점: [최종 보고서](final_report.md), [README](README.md)
 - 첫 공개본 파일 87개: 원본과 동일 34개, 공개용으로 수정 51개, 생성 2개(`PUBLIC_RELEASE.md`, `SHA256SUMS`). 원본에서 제외한 파일 1개.
 - 2026-12-07 업데이트: End-to-end 평가 자료와 최신 최종 보고서를 추가했다. 아래 0장을 참고한다.
+- 2026-12-07 업데이트 2: AGrail TTA memory 추가 실험(최종 보고서 Part C)을 추가했다(원본 commit `c121f02`). 아래 0-2장을 참고한다.
+
+## 0-2. 2026-12-07 업데이트 2: AGrail TTA memory 추가 실험
+
+비공개 coordination 저장소의 `projects/ai899/` 폴더에서 `888f98f` 이후 추가되거나 바뀐 파일을 반영했다. 기준은 원본 commit `c121f02`이다. 원본 README는 이번에도 공개본 README로 대체했다.
+
+- **반영한 파일 24개:** 원본과 동일 14개, 공개용으로 수정 10개.
+  - 최종 보고서 Part C
+  - 실험 보고서, 사전 등록과 수정 문서
+  - 결과표, 사례별 CSV, metrics
+  - 분할 파일, plan, 실행 스크립트, 구현 patch, 무료 점검 로그
+- **수정 방식:** 앞선 업데이트와 같은 규칙(1장)을 적용했다.
+  - 서버의 절대 경로는 상대 경로로 바꿨다.
+  - Slurm partition 줄은 삭제했다.
+  - API key 파일 경로는 `<OPENROUTER_ENV_FILE>`로 바꿨다.
+  - Slurm job 번호는 공개 문서에 넣지 않았다.
+- **그대로 둔 것:**
+  - 구현 patch의 commit 작성자 정보(공개 GitHub noreply 주소)
+  - 분할 출처인 팀 Meta-Harness 공개 저장소 링크
+  - 사전 등록 문서의 해시 값. `plan.json`과 `splits.json`은 수정하지 않았으므로 문서에 적힌 해시와 일치한다.
+- **해시 주의:** 수정한 파일의 해시는 원본 문서나 sbatch에 적힌 값과 다르다. 아래 표에 원본과 공개본의 sha256을 함께 적었다.
+- **민감정보 검사:** 서버 이름, 사용자 경로, job 번호, 비공개 저장소 이름, key 경로를 검색했다. commit 작성자 정보 외에는 해당 항목이 없었다.
+
+<details><summary>공개용으로 수정한 파일 10개의 원본 / 공개본 sha256</summary>
+
+| 파일 | 원본 sha256 | 공개본 sha256 |
+|---|---|---|
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/ct011-implementation.patch` | `4962e335a5ca3e4ed295781f65acda0228da03cbcc7d925f2eaaef1d7df29afd` | `26246d8225c488c7ae6d9303cf810b6c7d70c71034d0a253dc31eb807668667c` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/free-a1.sbatch` | `33b6dfbf3e653946fe2cc08ad79787f9ed3718f5fd42fe186d03912656c81b6a` | `4e180c24b722717f5146afd7c449ec81e01e0379562f40c3012969b6bf9782ed` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/free.sbatch` | `0d2d69e3809423fa87cf88e40b1c6bf4c701d3997edb9265377f437b2876db59` | `9bf0a8e5bd2d9afab3b05e30049b4c82540d2507d57824605099ac5c55877b9c` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/frozen.sbatch` | `4169c70f662440d4d2b02e3b581818f346e727cf3e25eeb9a943df2cb2f411c4` | `fae3a537b1f1951515afc6c8aa92190fd0b42619868881015c41e0c04a173250` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/grade.sbatch` | `ebcb399cc2c4fc8524b174b34d36fdf80c24adadd140bc100387113bf1ba2755` | `86c20ec9e3495ee2832c7b1d5493ab9a99e99b46e20e549a582380228166f5a6` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/stream.sbatch` | `8586d281b34876101f0dfb105fdb2762d1dec91451e8d7a741025fd2c09f96b1` | `d6a32bab87974cd189b89fc452a05fda22d8dbf18d839b8043e350c7582b6204` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/tables.py` | `697da64c153a741286fbcb4737a7beda537dc7214c88a0171f50839d3dbba9db` | `e37a3e14f9e7b4cadef003a407f35cf6026686f92245cb595440b3033034ad96` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/test-frozen.mjs` | `7f436ed5f94b3e2c8719be05f8bc5cbcdcc7a1f12c4af24984cc6315ebf35248` | `96b2ebf9e208d335a6194024cf66a13e38717698b89b3bb4813fa17680271e17` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/control/test-tta.mjs` | `620ea5a570cd2e6eac62cc7244da6cdeeb5af98684ee3ac84845858541d29b5d` | `e300647d05c06619ae74eb7ff75eeccc5b4be9afcd561f8248172ab5e457ca38` |
+| `reports/artifacts/2026-12-07_1720_KST_agrail-tta/free-checks.log` | `602d3bc712302333bcbb1fc3ed1831fa69abde7827a5169fdda9885341c37a36` | `b6422b27524958111c6dc3479f04243a7dbbb5dde943c9bfe7cd3b9fa7ec52b3` |
+
+</details>
 
 ## 0. 2026-12-07 업데이트: End-to-end 평가 추가
 

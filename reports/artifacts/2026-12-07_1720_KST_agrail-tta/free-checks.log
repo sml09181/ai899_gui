@@ -1,0 +1,6 @@
+{"do":{"search":156,"test":96},"e2e":{"search":82,"test":58},"e2eNotInvoked":112}
+6a026ccc7a68b4ffc7de28911a291d9d4ca6cb531cd5f9f589046de12999c81e  ai899/outputs/2026-12-07_CT011_agrail-tta/plan.json
+inputs rebuilt { do: 252, e2e: 140 }
+bank sizes 1,2,3,4,5,5,5,6,7,7,8,8,8,8,9,9,9,10,10,11,11,12,13,13 retrieval hits -,0,1,1,1,1,1,1,5,5,1,1,5,1,7,8,7,8,8,8,8,7,11,12
+resume equivalence OK; final bank entries 13 verdicts sssuuussuusussssssssssuu
+ALL CT-011 OFFLINE CHECKS PASSED

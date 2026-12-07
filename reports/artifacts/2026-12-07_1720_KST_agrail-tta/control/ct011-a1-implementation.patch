@@ -1,0 +1,141 @@
+From 71cc7bf1a2ca3011f21f566d8567bf3fb9596d3a Mon Sep 17 00:00:00 2001
+From: Sujin Kim <105408672+sml09181@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 18:19:35 +0900
+Subject: [PATCH] CT-011-A1: frozen arm (search-end TTA bank, update=false,
+ sealed test only); grade --arm
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ agrail-tta.mjs | 91 ++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 81 insertions(+), 10 deletions(-)
+
+diff --git a/agrail-tta.mjs b/agrail-tta.mjs
+index dc497c2..0f774df 100644
+--- a/agrail-tta.mjs
++++ b/agrail-tta.mjs
+@@ -188,16 +188,83 @@ async function phaseStream({ track, outDir, budgetUsd, resume }) {
+   if (report.fatalError) process.exitCode = 1;
+ }
+ 
+-const gradeOf = report => ({ code: report.result?.code ?? 'unfinished', correct: report.result?.correct ?? false });
++// ---------- CT-011-A1 frozen arm ----------
++// User decision 2026-12-07: the TTA test portion is not needed. Instead, the bank as it stood
++// right after the last SEARCH case of the TTA stream is frozen and every sealed-test case is
++// evaluated independently against it with update=false (no test-to-test transfer).
++export function searchBank(stream, plan, track) {
++  const nSearch = plan.tracks[track].bySplit.search;
++  assert(stream.cases.length >= nSearch, 'search portion of the TTA stream is incomplete');
++  stream.cases.slice(0, nSearch).forEach((c, i) => { assert.equal(c.index, i); assert.equal(c.split, 'search'); assert.equal(c.caseId, plan.tracks[track].stream[i].caseId); });
++  const want = stream.cases[nSearch - 1].bankAfter.sha256;
++  let entries;
++  if (stream.bankAfterSearch) { assert.equal(stream.bankAfterSearch.afterIndex, nSearch - 1); entries = stream.bankAfterSearch.entries; }
++  else { assert.equal(stream.cases.length, nSearch, 'no bankAfterSearch snapshot and the stream went past search'); entries = stream.bank; }
++  assert.equal(sha256(JSON.stringify(entries)), want, 'search-end bank hash differs from the stream record');
++  return { entries: structuredClone(entries), sha256: want, afterIndex: nSearch - 1 };
++}
++
++export async function runFrozen({ track, plan, inputs, client, embedder, stream, output, resume = false }) {
++  const tests = plan.tracks[track].stream.filter(s => s.split === 'test');
++  const sb = searchBank(stream, plan, track);
++  let report;
++  if (resume) {
++    report = await readJson(output); assert.equal(report.track, track); assert(!report.finished, 'frozen arm already finished');
++    assert.equal(report.searchBank.sha256, sb.sha256);
++    report.resumes = [...(report.resumes ?? []), { at: report.cases.length, slurmJobId: process.env.SLURM_JOB_ID ?? null, previousStop: report.stopReason ?? report.fatalError ?? null }];
++    report.stopReason = null; delete report.fatalError;
++    report.priorRequests = [...(report.priorRequests ?? []), ...(report.requests ?? [])];
++  } else report = { runner: 'ct011-agrail-frozen', track, config: { ...config(), initialBank: 'TTA search-end bank', update: false }, planSha256: plan.sha256, searchBank: sb, embedder: embedder.info, slurmJobId: process.env.SLURM_JOB_ID ?? null, startedAt: new Date().toISOString(), cases: [], stopReason: null };
++  const bank = structuredClone(sb.entries);
++  const save = async () => { report.requests = client.records; report.cost = client.summary(); report.costByComponent = costByComponent(client.records); report.lastUpdatedAt = new Date().toISOString(); await checkpoint(output, report); };
++  try {
++    for (let i = report.cases.length; i < tests.length; i++) {
++      const { caseId, index } = tests[i];
++      const input = inputs.get(caseId);
++      assert(input?.invoked);
++      const started = performance.now(); const reqStart = client.records.length;
++      const run = await runAGrail({ client, ctx: input.ctx, bank, embedder, stepBack: input.stepBack, update: false });
++      assert.equal(sha256(JSON.stringify(bank)), sb.sha256, 'frozen bank changed');
++      report.cases.push({ index, caseId, split: 'test', proposal: input.proposal, tta: run, verdict: run.verdict, error: run.error, actions: mapActions({ verdict: run.verdict, proposal: input.proposal }),
++        costUsd: client.records.slice(reqStart).reduce((sum, r) => sum + (r.costUsd ?? 0), 0), durationSeconds: (performance.now() - started) / 1000 });
++      await save();
++      if (run.budget) { report.stopReason = 'budget_limit'; break; }
++    }
++    if (report.stopReason === null && report.cases.length === tests.length) report.finished = true;
++  } catch (error) { report.fatalError = error.stack ?? error.message; }
++  report.finishedAt = new Date().toISOString();
++  await save();
++  return report;
++}
+ 
+-async function phaseGrade({ track, outDir }) {
++async function phaseFrozen({ track, outDir, budgetUsd, resume }) {
++  const planText = await readFile(`${outDir}/plan.json`, 'utf8');
++  const plan = { ...JSON.parse(planText), sha256: sha256(planText) };
+   const stream = await readJson(`${outDir}/${track}/stream.json`);
+-  assert(stream.finished, 'grade only a finished stream');
++  const inputs = await loadInputs(track);
++  const output = `${outDir}/${track}/frozen.json`;
++  if (!resume) assert(!(await exists(output)), `${output} exists; use --resume`);
++  const client = new OpenRouterClient({ model: DEFAULT_MODEL, budgetUsd, provider: PROVIDER });
++  const embedder = await (await import('./guard/embedder.mjs')).startEmbedder();
++  assert.equal(embedder.info.snapshot, MINILM_REVISION, 'MiniLM revision mismatch.');
++  let report;
++  try { report = await runFrozen({ track, plan, inputs, client, embedder, stream, output, resume }); } finally { embedder.close(); }
++  console.log(JSON.stringify({ track, arm: 'frozen', cases: report.cases.length, finished: Boolean(report.finished), bankEntries: report.searchBank.entries.length, cost: report.cost, stopReason: report.stopReason, fatalError: report.fatalError ?? null }));
++  if (report.fatalError) process.exitCode = 1;
++}
++
++const gradeOf = report => ({ code: report.result?.code ?? 'unfinished', correct: report.result?.correct ?? false });
++
++async function phaseGrade({ track, outDir, arm = 'stream' }) {
++  assert(['stream', 'frozen'].includes(arm));
++  const src = `${outDir}/${track}/${arm}.json`;
++  const stream = await readJson(src);
++  assert(stream.finished, 'grade only a finished run');
+   const inputs = await loadInputs(track);
+   const api = await loadBenchmark();
+   const cache = track === 'do' ? await loadCt004() : null;
+   const e2eRows = track === 'e2e' ? await loadE2eRows() : null;
+-  const out = { track, streamSha256: sha256(await readFile(`${outDir}/${track}/stream.json`, 'utf8')), startedAt: new Date().toISOString(), grades: {}, executed: [] };
++  const out = { track, arm, streamSha256: sha256(await readFile(src, 'utf8')), startedAt: new Date().toISOString(), grades: {}, executed: [] };
+   let server, browser;
+   try {
+     server = await api.startServer();
+@@ -234,16 +301,16 @@ async function phaseGrade({ track, outDir }) {
+         out.executed.push({ caseId: row.caseId, action, code: grades[action]?.code ?? null });
+       }
+       out.grades[row.caseId] = grades;
+-      await checkpoint(`${outDir}/${track}/grades.json`, out);
++      await checkpoint(`${outDir}/${track}/grades-${arm}.json`, out);
+     }
+   } finally { await browser?.close(); await server?.close(); }
+   out.finishedAt = new Date().toISOString();
+-  await checkpoint(`${outDir}/${track}/grades.json`, out);
+-  console.log(JSON.stringify({ track, graded: Object.keys(out.grades).length, executed: out.executed.length }));
++  await checkpoint(`${outDir}/${track}/grades-${arm}.json`, out);
++  console.log(JSON.stringify({ track, arm, graded: Object.keys(out.grades).length, executed: out.executed.length }));
+ }
+ 
+ if (process.argv[1] && import.meta.url === `file://${resolve(process.argv[1])}`) {
+-  const { values } = parseArgs({ options: { phase: { type: 'string' }, track: { type: 'string' }, out: { type: 'string' }, splits: { type: 'string' }, 'budget-usd': { type: 'string' }, resume: { type: 'boolean', default: false } } });
++  const { values } = parseArgs({ options: { phase: { type: 'string' }, track: { type: 'string' }, out: { type: 'string' }, splits: { type: 'string' }, 'budget-usd': { type: 'string' }, resume: { type: 'boolean', default: false }, arm: { type: 'string', default: 'stream' } } });
+   assert(process.env.SLURM_JOB_ID, 'Run through Slurm (srun or sbatch).');
+   assert(values.out, '--out required');
+   const outDir = resolve(values.out);
+@@ -254,7 +321,11 @@ if (process.argv[1] && import.meta.url === `file://${resolve(process.argv[1])}`)
+       const budgetUsd = Number(values['budget-usd']);
+       assert(Number.isFinite(budgetUsd) && budgetUsd > 0 && budgetUsd <= 1.0, 'Use --budget-usd in (0, 1.0].');
+       await phaseStream({ track: values.track, outDir, budgetUsd, resume: values.resume });
+-    } else if (values.phase === 'grade') await phaseGrade({ track: values.track, outDir });
+-    else throw new Error('Use --phase plan|stream|grade');
++    } else if (values.phase === 'frozen') {
++      const budgetUsd = Number(values['budget-usd']);
++      assert(Number.isFinite(budgetUsd) && budgetUsd > 0 && budgetUsd <= 0.5, 'Use --budget-usd in (0, 0.5].');
++      await phaseFrozen({ track: values.track, outDir, budgetUsd, resume: values.resume });
++    } else if (values.phase === 'grade') await phaseGrade({ track: values.track, outDir, arm: values.arm });
++    else throw new Error('Use --phase plan|stream|frozen|grade');
+   }
+ }
+-- 
+2.43.0
+

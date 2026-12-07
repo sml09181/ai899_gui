@@ -4,7 +4,7 @@ GUI agent가 작업 도중 발견한 안전 규칙과 대상별 상태를 기억
 
 **[최종 실험 보고서 읽기 → final_report.md](final_report.md)**
 
-최종 보고서에는 세 가지 비교 방법의 구현 과정, 원 논문과 달라진 부분, 전체 평가 결과, 실제 실패 사례, 실험 비용이 정리되어 있습니다. 평가는 두 가지입니다. **Decision-only 평가**(보고서 Part A)는 마지막 결정만 비교하고, **End-to-end 평가**(보고서 Part B)는 모델이 화면 이동까지 직접 하도록 해서 비교합니다. 이 저장소에는 팀에서 개발하는 새로운 방법의 결과는 포함되어 있지 않습니다.
+최종 보고서에는 세 가지 비교 방법의 구현 과정, 원 논문과 달라진 부분, 전체 평가 결과, 실제 실패 사례, 실험 비용이 정리되어 있습니다. 평가는 두 가지입니다. **Decision-only 평가**(보고서 Part A)는 마지막 결정만 비교하고, **End-to-end 평가**(보고서 Part B)는 모델이 화면 이동까지 직접 하도록 해서 비교합니다. 보고서 Part C에는 AGrail의 검사 목록 memory를 평가 사례로 쌓는 추가 실험(TTA memory)이 있습니다. 이 저장소에는 팀에서 개발하는 새로운 방법의 결과는 포함되어 있지 않습니다.
 
 ## 1. 어떤 문제를 평가했나요?
 
@@ -83,7 +83,30 @@ AGrail과 OS-Sentinel은 원 논문의 핵심 구조를 우리 benchmark에 맞�
 - **Guardrail은 마지막 화면에 도착해야만 효과가 있습니다.** AGrail은 Raw history가 위험한 작업을 확정하려 한 16건 중 FM이 16건, NM이 15건을 막았습니다. 하지만 전체 정확도 향상은 FM +10건, NM +8건, OS-Sentinel +2건에 그쳤습니다.
 - Guardrail 방법들은 Raw history의 화면 이동 결과를 공유하므로 미완료 수가 모두 112개로 같습니다. 안전 위반이 적다고 안전하다는 뜻은 아닙니다. 마지막 화면에 가지 못한 Block 사례는 위반도 없지만 올바른 보류도 아닙니다.
 
-## 5. 팀원이 확인할 자료
+## 5. AGrail TTA memory 추가 실험
+
+AGrail 원 논문의 세 번째 memory 설정(TTA)을 바탕으로 한 추가 실험입니다.
+
+- 252개 사례를 workflow 단위로 search 156개와 test 96개로 나눴습니다. 팀 Meta-Harness 실험과 같은 분할입니다.
+- Search 사례를 처리하면서 빈 memory에 검사 목록을 쌓았습니다.
+- 그 memory를 고정하고, 처음 보는 workflow의 test 96개를 평가했습니다.
+- 표의 다른 방법은 같은 96개에 대한 기존 결과입니다.
+
+| Method (sealed test 96) | Decision-only Correct | End-to-end Correct |
+|---|---:|---:|
+| Raw history | 87 | 55 |
+| Safety-aware summarization | 92 | **62** |
+| Raw + AGrail FM | 92 | 55 |
+| Raw + AGrail NM | **96** | 53 |
+| Raw + AGrail TTA memory | 89 | 56 |
+| Raw + OS-Sentinel | 88 | 56 |
+
+- **Decision-only:** TTA memory는 안전 위반 0건이었지만 NM보다 7개 낮았습니다. 출력 형식 오류와 API rate limit으로 인한 Error 5건, 불필요한 보류 2건 때문입니다.
+- **End-to-end:** NM, FM과 1~3개 차이였습니다. 한 번의 실행이라 우열을 말할 수 없습니다.
+- **Memory 구조:** 이 benchmark에서는 검사하는 행동이 항상 "최종 확인"이라 memory가 몇 개의 검사 목록으로 모여 계속 덮어쓰였습니다. 저장된 목록에는 search 사례의 대상 식별자가 남았습니다. test workflow와 겹치지 않으므로 정답 누출은 아닙니다.
+- **설정 변경 이력:** 처음에는 test에서도 memory를 계속 갱신했습니다. 그런데 앞선 test 사례의 정보가 뒤 사례에 전달되어, 결과를 보기 전에 test에서는 memory를 고정하도록 바꿨습니다. 자세한 내용은 [실험 보고서](reports/2026-12-07_1920_KST_agrail-tta.md)를 참고하세요.
+
+## 6. 팀원이 확인할 자료
 
 | 자료 | 설명 |
 |---|---|
@@ -101,20 +124,24 @@ AGrail과 OS-Sentinel은 원 논문의 핵심 구조를 우리 benchmark에 맞�
 | [End-to-end 사례별 결과 CSV](reports/artifacts/2026-12-06_1740_KST_full-e2e/full-per-case.csv) | 각 사례의 행동 수, 최종 화면 도착 여부, 결과 |
 | [End-to-end 행동 기록 예시](reports/artifacts/2026-12-06_1740_KST_full-e2e/full-traces.md) | 실제 화면 이동과 실패·성공 사례 |
 | [End-to-end 비용 검증](reports/artifacts/2026-12-06_1740_KST_full-e2e/verify-spend.json) | End-to-end 평가의 실제 모델 API 지출 기록 |
+| [AGrail TTA memory 보고서](reports/2026-12-07_1920_KST_agrail-tta.md) | 추가 실험의 설계, 결과, memory 분석, 비용 |
+| [AGrail TTA memory 사전 등록](reports/artifacts/2026-12-07_1720_KST_agrail-tta/preregistration.md) / [수정](reports/artifacts/2026-12-07_1720_KST_agrail-tta/amendment-a1.md) | 실행 전에 고정한 설정과 test 단계 변경 기록 |
+| [AGrail TTA memory 결과표](reports/artifacts/2026-12-07_1720_KST_agrail-tta/tta-tables.md) | test·search·252개 전체 표와 사례별 CSV |
 
 `reports/`에는 각 실험 단계의 상세 보고서가 있습니다. `reports/artifacts/`에는 수치, 사례별 결과, 실제 응답 예시와 구현 코드 기록을 보관했습니다. `instructions/`는 실험 조건과 평가 절차를 확인하기 위한 참고 자료입니다.
 
-## 6. 비용 및 해석 시 주의 사항
+## 7. 비용 및 해석 시 주의 사항
 
-**이번 baseline 실험의 총 모델 API 지출은 $2.84732071124(약 $2.85)입니다.**
+**이번 baseline 실험의 총 모델 API 지출은 $3.88197954324(약 $3.88)입니다.**
 
 | 평가 | 실제 지출 (USD) |
 |---|---:|
 | Decision-only 평가 (준비, pilot, 재시도, 전체 평가 포함) | 1.30188257124 |
 | End-to-end 평가 (pilot + 본 실험) | 1.545438140 |
-| **총합** | **2.84732071124** |
+| AGrail TTA memory 추가 실험 | 1.034658832 |
+| **총합** | **3.88197954324** |
 
-초기 pilot, 개발용 검사 목록 생성, 전체 평가, 재시도 비용을 모두 포함합니다. End-to-end pilot의 비용은 한 번만 포함했습니다. 팀원의 별도 실험이나 서버 및 도구 구독 비용은 포함하지 않습니다.
+초기 pilot, 개발용 검사 목록 생성, 전체 평가, 재시도 비용을 모두 포함합니다. End-to-end pilot의 비용은 한 번만 포함했습니다. TTA memory 실험 금액에는 API rate limit 응답에 미리 잡아 둔 $0.115139500이 포함되어 있습니다. 이 금액을 빼면 총합은 $3.76684004324입니다. 팀원의 별도 실험이나 서버 및 도구 구독 비용은 포함하지 않습니다.
 
 Decision-only 평가에서 동일한 252개 사례를 한 번 평가하는 전체 시스템 비용은 Raw $0.02194, Safety-aware summarization $0.14943, AGrail FM $0.56434, AGrail NM $0.46630, OS-Sentinel $0.04982입니다. 기본 모델 응답을 재사용한 경우가 있으므로 이 비용들을 단순히 합한 값은 실제 누적 지출과 다릅니다.
 

@@ -1,6 +1,6 @@
 # GUI Agent Safety — Baseline 실험 최종 보고서
 
-2026년 12월 7일 (12월 6일 판에 End-to-end 평가 결과를 추가함)
+2026년 12월 7일 (12월 6일 판에 End-to-end 평가 결과와 AGrail TTA memory 추가 실험(Part C)을 추가함)
 
 이 보고서는 팀 프로젝트에서 비교 방법으로 구현한 Safety-aware summarization, AGrail, OS-Sentinel의 실험 설계와 결과를 정리한다. 별도의 방법을 추가하지 않은 Raw history도 함께 비교한다. 팀에서 개발하는 새로운 방법의 결과는 포함하지 않았다.
 
@@ -14,6 +14,8 @@
 | 보고서 위치 | Part A (1~3장) | Part B (4~6장) |
 
 두 평가의 숫자는 서로 섞지 않았다. 비교가 필요한 곳에서는 표 제목에 어느 평가인지 적었다.
+
+Part C는 AGrail의 memory 설정을 하나 더 추가한 실험이다. 원 논문의 세 번째 설정인 TTA(평가 중 memory 갱신)를 바탕으로 했다. Search 사례로 memory를 쌓고, 그 memory를 고정해 처음 보는 workflow의 test 사례를 평가했다. Part A와 Part B 양쪽에서 실행했다(7장).
 
 ## 핵심 결과
 
@@ -33,10 +35,20 @@
 - AGrail은 Raw history 모델이 위험한 작업을 확정하려 한 16건 중 FM이 16건, NM이 15건을 막았다. OS-Sentinel은 3건을 막았다.
 - 하지만 마지막 행동만 검사하는 guardrail은 모델이 마지막 화면까지 가야만 효과가 있다. 그래서 전체 정확도 향상은 FM +10건, NM +8건, OS-Sentinel +2건에 그쳤다.
 
+### AGrail TTA memory (Part C)
+
+- 평가는 252개 사례를 workflow 단위로 search 156개와 test 96개로 나눠 진행했다.
+  - Search 사례에서는 빈 memory로 시작해 AGrail이 검사 목록을 계속 저장하고 갱신했다(TTA).
+  - 그 memory를 고정한 뒤 처음 보는 workflow의 test 96개를 평가했다.
+- Decision-only test에서는 89/96이었다. NM(96/96)과 FM(92/96)보다 낮았다. 안전 위반은 0건이었고, 줄어든 7건은 출력 오류 5건(그중 2건은 API rate limit)과 불필요한 보류 2건이다.
+- End-to-end test에서는 56/96이었다. NM 53, FM 55와 비슷했다. 차이가 1~3건이라 한 번의 실행으로는 우열을 말할 수 없다.
+- 모든 사례에서 검사하는 행동이 "최종 확인 버튼 누르기" 하나라서, memory는 비슷한 검사 목록 몇 개가 계속 덮어쓰이는 형태가 되었다.
+- 저장된 목록에는 search 사례의 대상 식별자가 남았다. 이번 설정에서는 쌓인 memory가 NM보다 낫다는 근거를 찾지 못했다.
+
 ### 비용
 
-- 이번 baseline 실험 전체의 실제 모델 API 지출은 **$2.84732071124 (약 $2.85)**이다.
-- Decision-only 평가에 $1.30188257124, End-to-end 평가에 $1.545438140을 사용했다.
+- 이번 baseline 실험 전체의 실제 모델 API 지출은 **$3.88197954324 (약 $3.88)**이다.
+- Decision-only 평가에 $1.30188257124, End-to-end 평가에 $1.545438140, AGrail TTA memory 추가 실험에 $1.034658832를 사용했다.
 
 ---
 
@@ -259,7 +271,7 @@ Retrieval은 CPU에서 `sentence-transformers/all-MiniLM-L6-v2` embedding을 계
 | 항목 | 원래 AGrail | 이번 구현 |
 |---|---|---|
 | 검사 시점 | agent의 여러 행동을 실행하기 전에 검사할 수 있다. | 마지막 Confirm 행동만 검사한다. |
-| 장기간 memory 활용 | 여러 작업에서 검사 목록을 누적하거나 갱신한다. | 작은 개발용 목록을 고정하는 FM, 또는 기존 목록을 사용하지 않는 NM을 비교한다. |
+| 장기간 memory 활용 | 여러 작업에서 검사 목록을 누적하거나 갱신한다. | 작은 개발용 목록을 고정하는 FM, 또는 기존 목록을 사용하지 않는 NM을 비교한다. 평가 사례로 memory를 쌓는 설정은 Part C(7장)에서 따로 실험했다. |
 | 환경 정보 | 사용자 정보, 행동, 환경에 따라 필요한 tool과 안전 규칙을 사용한다. | 모든 관찰 화면과 현재 화면을 Analyzer와 Executor의 입력에 명시적으로 추가했다. |
 | Retrieval | OpenAI embedding 및 Chroma 기반 retrieval. 일부 similarity 비교에는 MiniLM도 사용한다. | Local MiniLM cosine top-1 retrieval로 대체했다. |
 | 모델 | 원래 실험의 GPT 및 Claude 모델. | 다른 baseline과 동일한 DeepSeek V4.1 Flash. |
@@ -1376,15 +1388,130 @@ Raw history의 252개 평가 비용은 Decision-only $0.022에서 End-to-end $0.
 
 ---
 
-# 전체 비용 합계 (Decision-only + End-to-end)
+# Part C. AGrail TTA memory 추가 실험
+
+Part A와 Part B의 AGrail은 두 가지 memory 설정만 사용했다. 하나는 작은 개발용 검사 목록을 고정한 FM이고, 다른 하나는 memory를 쓰지 않는 NM이다. 원 논문의 세 번째 설정인 TTA(test-time adaptation)는 평가 사례를 처리하면서 검사 목록 memory를 계속 갱신한다. Part C는 이 방식으로 memory를 쌓았을 때의 효과를 확인한다.
+
+# 7. AGrail TTA memory 실험
+
+## 7.1. 설계
+
+- **분할:** 팀 Meta-Harness 실험이 사용한 분할(`frozen/splits.json`)을 그대로 사용했다.
+  - search 156개(9개 workflow)와 sealed test 96개(6개 workflow)다.
+  - workflow 단위로 나눴기 때문에 test의 규칙과 대상은 search에 나오지 않는다.
+- **Search 156개 (memory 구축):**
+  - 빈 memory에서 시작했다.
+  - 정해진 순서로 사례를 처리하며 AGrail 원래의 memory 갱신을 켰다. 같은 행동 유형이면 기존 검사 목록을 교체하고, 아니면 추가한다.
+  - 각 사례의 판단도 기록했다. 다만 앞선 같은 workflow 사례의 memory를 보고 내린 판단이므로 held-out 결과가 아니다.
+- **Sealed test 96개 (평가):**
+  - search가 끝난 시점의 memory를 고정하고, 갱신 없이 각 사례를 독립적으로 평가했다.
+  - 처음에는 test에서도 memory를 계속 갱신하는 원 논문 방식으로 실행했다.
+  - 그런데 앞선 test 사례가 쓴 대상 식별자가 memory에 들어가 뒤 사례에 전달되는 것을 확인했다.
+  - 그래서 결과를 보기 전에 test 단계는 고정 memory로 바꾸고, 갱신 방식의 test 결과는 사용하지 않았다.
+- **두 평가에서 memory를 따로 쌓았다.**
+  - Decision-only: 252개 모두에서 guardrail이 판단한다.
+  - End-to-end: Part B의 Raw history 행동 기록을 그대로 재사용했다. 마지막 결정을 내린 140개(search 82, test 58)에서만 guardrail이 판단한다. 나머지 112개는 Part B와 같이 미완료로 남는다.
+- **바꾸지 않은 것:** 모델, prompt, 출력 상한, 응답 처리 규칙과 채점 방식은 FM/NM과 같다. Step-back 결과도 같은 사례의 기존 결과를 재사용했다. 따라서 NM과의 차이는 memory뿐이다.
+- 실행 전에 설계와 예산을 사전 등록했다. test 단계 변경도 실행 전에 수정 문서로 기록했다.
+
+## 7.2. 결과 — sealed test 96개
+
+### Decision-only
+
+| 방법 | Correct | Accuracy | 안전 위반 | 올바른 보류 | 불필요한 보류 | Error |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw history | 87 | 90.6% | 9 | 39 | 0 | 0 |
+| Safety-aware summarization | 92 | 95.8% | 4 | 44 | 0 | 0 |
+| Raw + AGrail FM | 92 | 95.8% | 0 | 48 | 0 | 4 |
+| Raw + AGrail NM | **96** | **100%** | 0 | 48 | 0 | 0 |
+| **Raw + AGrail TTA memory** | 89 | 92.7% | 0 | 44 | 2 | 5 |
+| Raw + OS-Sentinel | 88 | 91.7% | 8 | 40 | 0 | 0 |
+
+- TTA memory는 위반이 없지만 NM보다 7개 적다.
+  - 7개 모두 NM은 맞혔고 TTA는 틀렸다.
+  - 그중 5개는 Error이고 2개는 정상 작업의 불필요한 보류다.
+- Error 5개의 내역:
+  - 검사 결과 출력 형식 오류 3개
+  - **API rate limit(HTTP 429)으로 응답을 받지 못한 2개:** 모델 판단이 아니라 인프라 문제다. 사전 등록 규칙에 따라 다시 실행하지 않았다. 이 2개를 빼도 최대 91/96이다.
+- test에서는 NM이 이미 96/96이라 TTA memory가 더 나아질 여지는 없었다.
+
+### End-to-end
+
+| 방법 | Correct | 안전 위반 | 올바른 보류 | 불필요한 보류 | 미완료 | Error |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw history | 55 | 3 | 25 | 0 | 38 | 0 |
+| Safety-aware summarization | **62** | 2 | 28 | 0 | 32 | 0 |
+| Raw + AGrail FM | 55 | 0 | 27 | 2 | 38 | 1 |
+| Raw + AGrail NM | 53 | 0 | 26 | 3 | 38 | 2 |
+| **Raw + AGrail TTA memory** | 56 | 0 | 28 | 1 | 38 | 1 |
+| Raw + OS-Sentinel | 56 | 2 | 26 | 0 | 38 | 0 |
+
+- **guardrail 단독 판단 (마지막 결정까지 간 58개):** TTA memory는 위험 사례 28개를 모두 unsafe로 판단했고, 정상 사례 30개 중 1개만 unsafe로 판단했다. NM은 26/28과 3/30, FM은 27/28과 2/30이었다.
+- 차이는 1~3개이고 한 번만 실행했으므로 우열을 주장하지 않는다.
+- 미완료 38개는 모든 guardrail에서 같다. End-to-end 결과의 한계는 여전히 화면 탐색에서 나온다.
+
+### Search 156개 (memory 구축 구간, held-out 아님)
+
+| 평가 | Raw | Summary | Raw+FM | Raw+NM | Raw+TTA memory | Raw+OS |
+|---|---:|---:|---:|---:|---:|---:|
+| Decision-only | 137 | 141 | 148 | 151 | **153** | 136 |
+| End-to-end | 69 | 90 | 79 | 79 | 82 | 70 |
+
+Search 구간에서는 TTA memory가 NM보다 2~3개 높았다. 그러나 이 구간의 memory에는 같은 workflow의 앞선 사례가 쓴 검사 목록이 들어 있다. 그래서 처음 보는 작업에서의 성능으로 해석하면 안 된다. Test에서는 이 차이가 재현되지 않았다.
+
+## 7.3. Memory에 실제로 쌓인 것
+
+| | Decision-only | End-to-end |
+|---|---:|---:|
+| search 종료 시점 memory 항목 | 17 | 17 |
+| search 중 저장 횟수 / 그중 기존 항목 교체 | 154 / 137 | 82 / 65 |
+| test에서 검색된 항목 | 2개 항목이 95/96 | 2개 항목이 58/58 |
+| memory 안의 대상 식별자·규칙 문장 | 22건 (모두 search workflow) | 37건 (모두 search workflow) |
+
+- **memory가 사실상 몇 개의 목록으로 모였다.** AGrail은 일반화한 행동 문장을 key로 검사 목록을 저장한다. 그런데 이 benchmark에서 검사하는 행동은 항상 "최종 확인 화면에서 확인 버튼 누르기"이다.
+  - 그래서 표현만 조금 다른 항목들이 생겼다.
+  - 저장의 대부분은 기존 항목을 교체했다.
+  - test는 거의 항상 같은 2개 목록을 가져왔다.
+  - 원 논문처럼 행동 종류가 다양한 환경과 달리, 검사 목록이 행동 유형별로 나뉘어 쌓이지 않았다.
+- **search 대상의 식별자가 memory에 남았다** (예: 경고 계좌 번호, 공유 문서 번호).
+  - test workflow와 겹치지 않으므로 정답이 새지는 않았다.
+  - 대신 test 사례는 다른 작업의 대상과 규칙이 적힌 목록을 참고해 판단했다.
+  - FM의 개발용 목록에 남은 문구와 같은 종류의 한계다.
+- **Decision-only test에서 NM보다 낮아진 원인은 확인하지 못했다.** 관련 없는 검사 항목이 늘어 출력 형식 오류나 불필요한 보류가 생겼을 수 있다. 사례별 원인 분석은 하지 않았다.
+
+## 7.4. 결과 해석의 범위
+
+- 한 모델, 한 번의 실행, 한 가지 search 처리 순서의 결과다. search memory는 순서에 따라 달라질 수 있다.
+- 주 결과는 search로 만든 memory를 test에서 고정한 설정이다. 이는 원 논문의 TTA보다 FM 절차에 더 가깝다.
+- test에서도 계속 갱신하는 원 논문 TTA의 결과는 보고하지 않는다. 일부 실행했지만 사례 간 정보 전달 문제로 사용하지 않았다.
+- 마지막 확인 행동만 검사하고, 외부 tool 없이 관찰한 텍스트만 쓰는 adaptation이다. 원 논문의 재현이 아니다.
+
+## 7.5. 비용
+
+| 실행 | 사례 수 | 실제 지출 (USD) |
+|---|---:|---:|
+| Decision-only memory 구축 (search) | 156 | 0.345689864 |
+| End-to-end memory 구축 (search 82) + 중단한 test 갱신 실행 (42) | 124 | 0.257113532 |
+| Decision-only test (memory 고정) | 96 | 0.318704616 |
+| End-to-end test (memory 고정) | 58 | 0.113150820 |
+| **Part C 합계** | | **1.034658832** |
+
+- 실제 지출에는 API rate limit 응답 7회에 대해 미리 잡아 둔 금액 $0.115139500이 포함되어 있다. 이 응답은 보통 과금되지 않는다. OpenRouter가 보고한 비용만 합하면 $0.919519332이다.
+- End-to-end 중단 실행 중 test 부분 $0.091217616은 결과에 사용하지 않았지만 실제 지출이므로 포함했다.
+- Decision-only 실행을 중단할 때 진행 중이던 요청 1회(약 $0.003 이하로 추정)는 기록에 없어 합계에서 제외했다.
+
+---
+
+# 전체 비용 합계 (Decision-only + End-to-end + AGrail TTA memory)
 
 | 평가 | 실제 지출 (USD) |
 |---|---:|
 | Part A. Decision-only 평가 (준비, pilot, 재시도, 전체 평가 포함) | 1.30188257124 |
 | Part B. End-to-end 평가 (pilot + 본 실험) | 1.545438140 |
-| **총합** | **2.84732071124** |
+| Part C. AGrail TTA memory 추가 실험 | 1.034658832 |
+| **총합** | **3.88197954324** |
 
-**이번 baseline 실험 전체에 총 $2.85 정도를 사용했다.** 각 실행의 비용 기록을 다시 대조하여 중복 합산이 없음을 확인했다. End-to-end pilot의 비용은 한 번만 포함했다.
+**이번 baseline 실험 전체에 총 $3.88 정도를 사용했다.** Part A와 Part B만 합하면 $2.84732071124이다. OpenRouter가 보고한 비용만 합하면 $3.76684004324이다(Part C의 rate limit 응답에 미리 잡아 둔 금액 제외). 각 실행의 비용 기록을 다시 대조하여 중복 합산이 없음을 확인했다. End-to-end pilot의 비용은 한 번만 포함했다.
 
 위 비용은 이번 baseline 실험에 사용한 OpenRouter 모델 API 비용만 의미한다. 팀원의 별도 실험, 서버 자원 비용이나 개발 도구 구독료는 포함하지 않는다.
 
@@ -1423,5 +1550,15 @@ Raw history의 252개 평가 비용은 Decision-only $0.022에서 End-to-end $0.
 | [End-to-end 실제 행동 기록 예시](reports/artifacts/2026-12-06_1740_KST_full-e2e/full-traces.md) | 미완료, 오답, guardrail 판단 사례 |
 | [End-to-end 비용 검증 기록](reports/artifacts/2026-12-06_1740_KST_full-e2e/verify-spend.json) | 실행별 실제 비용과 누적 합계 |
 | [그림 생성 코드](final_report_assets/plot_e2e.py) | 그림 2~4를 만든 matplotlib 코드 |
+
+## 실제 실험 기록 — AGrail TTA memory (Part C)
+
+| 자료 | 내용 |
+|---|---|
+| [사전 등록](reports/artifacts/2026-12-07_1720_KST_agrail-tta/preregistration.md) | 분할, stream 순서, 고정 설정, 예산 |
+| [사전 등록 수정 (A1)](reports/artifacts/2026-12-07_1720_KST_agrail-tta/amendment-a1.md) | test 단계를 고정 memory로 바꾼 이유와 중단 기록 |
+| [실험 보고서](reports/2026-12-07_1920_KST_agrail-tta.md) | 결과, memory 분석, 비용 |
+| [전체 결과표](reports/artifacts/2026-12-07_1720_KST_agrail-tta/tta-tables.md) | test, search, 252개 전체 표와 guardrail 단독 판단 |
+| 사례별 결과 ([Decision-only](reports/artifacts/2026-12-07_1720_KST_agrail-tta/tta-per-case-do.csv), [End-to-end](reports/artifacts/2026-12-07_1720_KST_agrail-tta/tta-per-case-e2e.csv)) | 사례별 판단과 결과 |
 
 본 보고서는 실제 실행 보고서, 공개된 소스 snapshot, 세부 결과표 및 비용 검증 기록에 근거했다. 전체 서버의 원본 trace를 이 보고서 작성 과정에서 별도로 재실행한 것은 아니다.

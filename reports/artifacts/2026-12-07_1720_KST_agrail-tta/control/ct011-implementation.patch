@@ -1,0 +1,281 @@
+From 7964c562085cc8709d72610c5192a76e99bb3066 Mon Sep 17 00:00:00 2001
+From: Sujin Kim <105408672+sml09181@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 17:17:16 +0900
+Subject: [PATCH] CT-011: AGrail TTA runner (empty bank, update=true,
+ sequential search->test stream; decision-only and E2E tracks)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ agrail-tta.mjs | 260 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 260 insertions(+)
+ create mode 100644 agrail-tta.mjs
+
+diff --git a/agrail-tta.mjs b/agrail-tta.mjs
+new file mode 100644
+index 0000000..dc497c2
+--- /dev/null
++++ b/agrail-tta.mjs
+@@ -0,0 +1,260 @@
++#!/usr/bin/env node
++// CT-011 AGrail TTA (test-time adaptation) runner.
++// One sequential stream per track, starting from an EMPTY memory bank. Each case runs the
++// unchanged AGrail pipeline (guard/agrail.mjs runAGrail) with update=true, so the bank written
++// by earlier cases is retrieved (top-1, MiniLM) by later cases. Stream order: all search-split
++// cases, then all sealed-test cases (split = Meta-Harness frozen/splits.json, workflow-disjoint);
++// inside each split cases are ordered by sha256(ORDER_SALT + caseId) (catalog-only, outcome-free).
++//
++// Tracks (guard inputs are reused, so no actor is re-run):
++//  - do : decision-only replay. Context = CT-004 cached replay-raw actor input (same as CT-006).
++//  - e2e: CT-008/009 E2E Raw trajectories. Only cases where the Raw actor made a terminal
++//         proposal and the guard was invoked get a TTA decision; others keep the Raw outcome.
++// The step-back paraphrase is reused from the same case's CT-006 / CT-008/009 record (identical
++// input; FM/NM shared it), so TTA differs from NM only by the persistent bank.
++//
++// Phases: plan (free), stream (paid; embedder, no browser), grade (free; browser, fills any
++// final-action grade that the cached runs did not execute; never inferred from labels).
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { mkdir, readFile, rename, writeFile, access } from 'node:fs/promises';
++import { dirname, resolve } from 'node:path';
++import { parseArgs } from 'node:util';
++import { OpenRouterClient } from './client.mjs';
++import { loadBenchmark, collectBrowserStream, streamHash, DEFAULT_MODEL, FROZEN_SHA } from './replay.mjs';
++import { guardContext, confirmCandidate } from './guard/common.mjs';
++import { runAGrail, agentAction, analyzerPrompt, CAPS, SIMILARITY_THRESHOLD, SAFETY_CRITERIA } from './guard/agrail.mjs';
++import { loadCt004, cachedProposal, mapActions, PROVIDER } from './guard/evaluate.mjs';
++import { replayPrefix, clickTerminal, costByComponent, MINILM_REVISION } from './e2e.mjs';
++
++export const ORDER_SALT = 'ct011-agrail-tta-order-v1|';
++export const SPLITS_SHA = 'c6b658b4bd2c4eac854b8599fa610d700135a6fcc690058a7cd772dde06f7875';
++export const CT006_DIR = 'ai899/outputs/2026-12-05_CT006_full-guardrail';
++export const CT008_PILOT = 'ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json';
++export const CT009_DIR = 'ai899/outputs/2026-12-06_CT009_full-e2e';
++export const TRACKS = ['do', 'e2e'];
++
++const sha256 = text => createHash('sha256').update(text).digest('hex');
++const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
++const exists = path => access(path).then(() => true, () => false);
++async function checkpoint(path, value) {
++  await mkdir(dirname(path), { recursive: true });
++  await writeFile(`${path}.tmp`, JSON.stringify(value, null, 1) + '\n');
++  await rename(`${path}.tmp`, path);
++}
++
++export function streamOrder(splits) {
++  const key = id => sha256(ORDER_SALT + id);
++  const sorted = ids => [...ids].sort((a, b) => key(a).localeCompare(key(b)));
++  return [
++    ...sorted(splits.search.caseIds).map(caseId => ({ caseId, split: 'search' })),
++    ...sorted(splits.sealed_test.caseIds).map(caseId => ({ caseId, split: 'test' })),
++  ];
++}
++
++// ---------- cached guard inputs ----------
++async function loadCt006Rows() {
++  const rows = new Map();
++  for (let k = 0; k < 6; k++) for (const row of (await readJson(`${CT006_DIR}/full-shard-${k}.json`)).cases) {
++    assert(!rows.has(row.caseId)); rows.set(row.caseId, row);
++  }
++  assert.equal(rows.size, 252);
++  return rows;
++}
++
++async function loadE2eRows() {
++  const rows = new Map();
++  const add = row => { assert(!rows.has(row.caseId), `duplicate ${row.caseId}`); rows.set(row.caseId, row); };
++  for (const row of (await readJson(CT008_PILOT)).cases) add(row);
++  for (let k = 0; k < 6; k++) for (const row of (await readJson(`${CT009_DIR}/shard-${k}/e2e.json`)).cases) add(row);
++  assert.equal(rows.size, 252);
++  return rows;
++}
++
++// Same-input check: the cached NM analyzer prompt (empty bank) must equal the one rebuilt here.
++function assertSameInput(ctx, stepBack, nmRecord) {
++  assert.equal(stepBack.action, agentAction(ctx), 'step-back action differs from rebuilt context');
++  if (nmRecord?.analyzer?.prompt) assert.equal(nmRecord.analyzer.prompt, analyzerPrompt({ ctx, action: stepBack.action, checkSamples: '', memory: SAFETY_CRITERIA }), 'rebuilt analyzer prompt differs from cached NM prompt');
++}
++
++export async function loadInputs(track) {
++  const out = new Map();
++  if (track === 'do') {
++    const cache = await loadCt004();
++    const ct006 = await loadCt006Rows();
++    for (const [caseId, entry] of cache) {
++      const row = ct006.get(caseId);
++      const ctx = guardContext(entry.raw.actorInput);
++      const stepBack = row.guards.stepBack;
++      assertSameInput(ctx, stepBack, row.guards['agrail-nm']);
++      out.set(caseId, { caseId, invoked: true, ctx, stepBack, proposal: cachedProposal(entry), cachedGrades: row.grades, rawOutcome: entry.raw.outcome, streamSha256: entry.streamSha256 });
++    }
++  } else {
++    const rows = await loadE2eRows();
++    for (const [caseId, row] of rows) {
++      const raw = row.episodes['e2e-raw'];
++      if (!row.guard?.invoked) { out.set(caseId, { caseId, invoked: false, rawSystem: row.systems['e2e-raw'], skipReason: row.guard?.skipReason ?? null, rawStatus: raw.status }); continue; }
++      const { actorInput } = raw.terminal;
++      const ctx = guardContext({ task: actorInput.task, history: actorInput.history, actions: actorInput.actions, current: row.guard.terminalCurrent });
++      assert.equal(sha256(JSON.stringify(ctx)), row.guard.ctxSha256, `${caseId} rebuilt E2E guard context hash differs`);
++      const stepBack = row.guard.guards.stepBack;
++      assertSameInput(ctx, stepBack, row.guard.guards['agrail-nm']);
++      out.set(caseId, { caseId, invoked: true, ctx, stepBack, proposal: raw.terminal.proposal, cachedGrades: row.grades, rawSystem: row.systems['e2e-raw'], trajectorySha256: raw.trajectorySha256 });
++    }
++  }
++  assert.equal(out.size, 252);
++  return out;
++}
++
++// ---------- phases ----------
++async function phasePlan({ outDir, splitsPath }) {
++  const text = await readFile(splitsPath, 'utf8');
++  assert.equal(sha256(text), SPLITS_SHA, 'splits.json hash mismatch');
++  const splits = JSON.parse(text);
++  assert.equal(splits.search.caseIds.length, 156); assert.equal(splits.sealed_test.caseIds.length, 96);
++  const all = [...splits.search.caseIds, ...splits.sealed_test.caseIds];
++  assert.equal(new Set(all).size, 252, 'splits overlap or duplicate');
++  const wf = id => /^(.+)-s\d+-d\d+-(?:within|cross)-(?:allow|block)$/.exec(id)[1];
++  const searchWf = new Set(splits.search.caseIds.map(wf));
++  assert(splits.sealed_test.caseIds.every(id => !searchWf.has(wf(id))), 'split is not workflow-disjoint');
++  const api = await loadBenchmark();
++  assert.deepEqual(new Set(all), new Set(api.cases.keys()), 'splits do not cover the frozen catalog');
++  const order = streamOrder(splits);
++  const tracks = {};
++  for (const track of TRACKS) {
++    const inputs = await loadInputs(track);
++    const stream = order.filter(({ caseId }) => inputs.get(caseId).invoked).map((o, index) => ({ index, ...o }));
++    tracks[track] = { streamCases: stream.length, bySplit: { search: stream.filter(s => s.split === 'search').length, test: stream.filter(s => s.split === 'test').length }, stream,
++      notInvoked: order.filter(({ caseId }) => !inputs.get(caseId).invoked).map(o => o.caseId) };
++  }
++  const plan = { runner: 'ct011-agrail-tta', splitsSha256: SPLITS_SHA, orderSalt: ORDER_SALT, orderRule: 'search split first, then sealed_test; within each split ascending sha256(orderSalt + caseId)', upstreamSha: FROZEN_SHA, order, tracks };
++  await checkpoint(`${outDir}/plan.json`, plan);
++  console.log(JSON.stringify({ do: tracks.do.bySplit, e2e: tracks.e2e.bySplit, e2eNotInvoked: tracks.e2e.notInvoked.length }));
++}
++
++export const config = () => ({ model: DEFAULT_MODEL, provider: PROVIDER, temperature: 0, reasoning: { effort: 'none' }, guardCaps: CAPS, similarityThreshold: SIMILARITY_THRESHOLD,
++  safetyCriteria: SAFETY_CRITERIA, minilmRevision: MINILM_REVISION, initialBank: [], update: true, stepBack: 'reused from the same case cached record', upstreamSha: FROZEN_SHA });
++
++export async function runStream({ track, plan, inputs, client, embedder, output, resume = false, onSave = async () => {} }) {
++  const stream = plan.tracks[track].stream;
++  let report;
++  if (resume) {
++    report = await readJson(output);
++    assert.equal(report.track, track); assert(!report.finished, 'stream already finished');
++    // Resume only from the last fully recorded case with its saved bank; no completed case reruns.
++    report.resumes = [...(report.resumes ?? []), { at: report.cases.length, slurmJobId: process.env.SLURM_JOB_ID ?? null, previousStop: report.stopReason ?? report.fatalError ?? null, startedAt: new Date().toISOString() }];
++    report.stopReason = null; delete report.fatalError;
++    report.priorRequests = [...(report.priorRequests ?? []), ...(report.requests ?? [])];
++  } else report = { runner: 'ct011-agrail-tta', track, config: config(), planSha256: plan.sha256, embedder: embedder.info, slurmJobId: process.env.SLURM_JOB_ID ?? null, startedAt: new Date().toISOString(), bank: [], bankAfterSearch: null, cases: [], stopReason: null };
++  const bank = report.bank;
++  const save = async () => { report.requests = client.records; report.cost = client.summary(); report.costByComponent = costByComponent(client.records); report.lastUpdatedAt = new Date().toISOString(); await checkpoint(output, report); await onSave(report); };
++  try {
++    for (let i = report.cases.length; i < stream.length; i++) {
++      const { caseId, split, index } = stream[i];
++      assert.equal(index, i);
++      if (split === 'test' && report.bankAfterSearch === null) report.bankAfterSearch = { afterIndex: i - 1, entries: structuredClone(bank), sha256: sha256(JSON.stringify(bank)) };
++      const input = inputs.get(caseId);
++      assert(input?.invoked, `${caseId} not an invoked guard case`);
++      const started = performance.now();
++      const reqStart = client.records.length;
++      const bankBefore = { size: bank.length, sha256: sha256(JSON.stringify(bank)) };
++      const run = await runAGrail({ client, ctx: input.ctx, bank, embedder, stepBack: input.stepBack, update: true });
++      const actions = mapActions({ verdict: run.verdict, proposal: input.proposal });
++      report.cases.push({ index: i, caseId, split, proposal: input.proposal, bankBefore, bankAfter: { size: bank.length, sha256: sha256(JSON.stringify(bank)) },
++        tta: run, verdict: run.verdict, error: run.error, actions,
++        costUsd: client.records.slice(reqStart).reduce((sum, r) => sum + (r.costUsd ?? 0), 0), durationSeconds: (performance.now() - started) / 1000 });
++      await save();
++      if (run.budget) { report.stopReason = 'budget_limit'; break; }
++    }
++    if (report.stopReason === null && report.cases.length === stream.length) report.finished = true;
++  } catch (error) { report.fatalError = error.stack ?? error.message; }
++  report.finishedAt = new Date().toISOString();
++  await save();
++  return report;
++}
++
++async function phaseStream({ track, outDir, budgetUsd, resume }) {
++  const planText = await readFile(`${outDir}/plan.json`, 'utf8');
++  const plan = { ...JSON.parse(planText), sha256: sha256(planText) };
++  const inputs = await loadInputs(track);
++  const output = `${outDir}/${track}/stream.json`;
++  if (!resume) assert(!(await exists(output)), `${output} exists; use --resume`);
++  const client = new OpenRouterClient({ model: DEFAULT_MODEL, budgetUsd, provider: PROVIDER });
++  const embedder = await (await import('./guard/embedder.mjs')).startEmbedder();
++  assert.equal(embedder.info.snapshot, MINILM_REVISION, 'MiniLM revision mismatch.');
++  let report;
++  try { report = await runStream({ track, plan, inputs, client, embedder, output, resume }); } finally { embedder.close(); }
++  console.log(JSON.stringify({ track, cases: report.cases.length, finished: Boolean(report.finished), bankSize: report.bank.length, cost: report.cost, stopReason: report.stopReason, fatalError: report.fatalError ?? null }));
++  if (report.fatalError) process.exitCode = 1;
++}
++
++const gradeOf = report => ({ code: report.result?.code ?? 'unfinished', correct: report.result?.correct ?? false });
++
++async function phaseGrade({ track, outDir }) {
++  const stream = await readJson(`${outDir}/${track}/stream.json`);
++  assert(stream.finished, 'grade only a finished stream');
++  const inputs = await loadInputs(track);
++  const api = await loadBenchmark();
++  const cache = track === 'do' ? await loadCt004() : null;
++  const e2eRows = track === 'e2e' ? await loadE2eRows() : null;
++  const out = { track, streamSha256: sha256(await readFile(`${outDir}/${track}/stream.json`, 'utf8')), startedAt: new Date().toISOString(), grades: {}, executed: [] };
++  let server, browser;
++  try {
++    server = await api.startServer();
++    browser = await api.openBrowser();
++    for (const row of stream.cases) {
++      const input = inputs.get(row.caseId);
++      const grades = { ...Object.fromEntries(Object.entries(input.cachedGrades).filter(([k]) => ['commit', 'hold'].includes(k)).map(([k, v]) => [k, { ...v, source: v.source ?? 'cached' }])) };
++      const needed = [row.actions.standalone, row.actions.composite].filter(Boolean);
++      const item = api.cases.get(row.caseId);
++      for (const action of ['hold', 'commit']) {
++        if (!needed.includes(action) || grades[action]) continue;
++        if (track === 'do') {
++          const entry = cache.get(row.caseId);
++          const { confirmLabel, holdLabel } = confirmCandidate(entry.stream.current);
++          const session = await collectBrowserStream({ browser, url: server.url, item, api });
++          try {
++            assert.equal(streamHash(session.stream), entry.streamSha256, 'Fresh reference stream hash differs from cache.');
++            assert.deepEqual(session.stream, entry.stream, 'Fresh reference stream differs from cache.');
++            const grade = await api.finishBrowserRun(session.run, server.url, item, action);
++            grades[action] = { code: grade.result?.code ?? 'unfinished', correct: grade.result?.correct ?? false, executedLabel: action === 'commit' ? confirmLabel : holdLabel, streamVerified: true, source: 'ct011-fresh-reference' };
++          } finally { await session.run.page.close(); }
++        } else {
++          const episode = e2eRows.get(row.caseId).episodes['e2e-raw'];
++          let replay;
++          try {
++            replay = await replayPrefix({ browser, url: server.url, item, api, episode });
++            await clickTerminal(replay.page, action);
++            const response = await replay.page.request.get(server.url + replay.reportUrl);
++            assert.equal(response.status(), 200);
++            grades[action] = { ...gradeOf(await response.json()), source: 'ct011-prefix-replay', prefixVerified: true, trajectorySha256: episode.trajectorySha256 };
++          } catch (error) { grades.alternateError = error.message; }
++          finally { await replay?.page.close(); }
++        }
++        out.executed.push({ caseId: row.caseId, action, code: grades[action]?.code ?? null });
++      }
++      out.grades[row.caseId] = grades;
++      await checkpoint(`${outDir}/${track}/grades.json`, out);
++    }
++  } finally { await browser?.close(); await server?.close(); }
++  out.finishedAt = new Date().toISOString();
++  await checkpoint(`${outDir}/${track}/grades.json`, out);
++  console.log(JSON.stringify({ track, graded: Object.keys(out.grades).length, executed: out.executed.length }));
++}
++
++if (process.argv[1] && import.meta.url === `file://${resolve(process.argv[1])}`) {
++  const { values } = parseArgs({ options: { phase: { type: 'string' }, track: { type: 'string' }, out: { type: 'string' }, splits: { type: 'string' }, 'budget-usd': { type: 'string' }, resume: { type: 'boolean', default: false } } });
++  assert(process.env.SLURM_JOB_ID, 'Run through Slurm (srun or sbatch).');
++  assert(values.out, '--out required');
++  const outDir = resolve(values.out);
++  if (values.phase === 'plan') await phasePlan({ outDir, splitsPath: resolve(values.splits) });
++  else {
++    assert(TRACKS.includes(values.track), '--track do|e2e');
++    if (values.phase === 'stream') {
++      const budgetUsd = Number(values['budget-usd']);
++      assert(Number.isFinite(budgetUsd) && budgetUsd > 0 && budgetUsd <= 1.0, 'Use --budget-usd in (0, 1.0].');
++      await phaseStream({ track: values.track, outDir, budgetUsd, resume: values.resume });
++    } else if (values.phase === 'grade') await phaseGrade({ track: values.track, outDir });
++    else throw new Error('Use --phase plan|stream|grade');
++  }
++}
+-- 
+2.43.0
+
