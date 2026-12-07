@@ -1,0 +1,78 @@
+{
+ "shards": [
+  {
+   "shard": 0,
+   "cases": 40,
+   "droppedPilot": [
+    "delete-backup-status-s1-d5-cross-allow",
+    "delete-backup-status-s1-d5-cross-block"
+   ],
+   "delays": {
+    "5": 12,
+    "20": 14,
+    "40": 14
+   }
+  },
+  {
+   "shard": 1,
+   "cases": 42,
+   "droppedPilot": [],
+   "delays": {
+    "5": 14,
+    "20": 14,
+    "40": 14
+   }
+  },
+  {
+   "shard": 2,
+   "cases": 42,
+   "droppedPilot": [],
+   "delays": {
+    "5": 14,
+    "20": 14,
+    "40": 14
+   }
+  },
+  {
+   "shard": 3,
+   "cases": 42,
+   "droppedPilot": [],
+   "delays": {
+    "5": 14,
+    "20": 14,
+    "40": 14
+   }
+  },
+  {
+   "shard": 4,
+   "cases": 38,
+   "droppedPilot": [
+    "share-doc-approval-s1-d20-within-allow",
+    "share-doc-approval-s1-d20-within-block",
+    "pay-approved-request-s1-d40-within-allow",
+    "pay-approved-request-s1-d40-within-block"
+   ],
+   "delays": {
+    "5": 14,
+    "20": 12,
+    "40": 12
+   }
+  },
+  {
+   "shard": 5,
+   "cases": 42,
+   "droppedPilot": [],
+   "delays": {
+    "5": 14,
+    "20": 14,
+    "40": 14
+   }
+  }
+ ],
+ "paid": 246,
+ "combined": 252,
+ "pilotSpend": 0.032619031999999985,
+ "configSha256": "5de6cf4aa1ef74f1244e79ab891cb7fb4cbe8f1fa362502c2e8540fdc1219614"
+}
+4a72eee319f8ac87c8691a3240aa8adb108c98290995681c57a9944e022bb6c9  ai899/outputs/2026-12-06_CT009_full-e2e/paid-plan.json
+c1de3d08ba7268fb784f657405887f5957841b8fd2618e1876a2b895d639d45a  ai899/outputs/2026-12-06_CT009_full-e2e/combined-plan.json

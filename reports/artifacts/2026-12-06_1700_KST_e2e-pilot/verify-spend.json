@@ -1,0 +1,19 @@
+{
+ "priorVerifiedTotal": 1.30188257124,
+ "ct008Runs": [
+  {
+   "file": "ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json",
+   "slurmJobId": null,
+   "usd": 0.032619032000000006,
+   "reportedUsd": 0.032619031999999985,
+   "requests": 504,
+   "unknownCostAttempts": 0
+  }
+ ],
+ "ct008Total": 0.032619032,
+ "cumulative": 1.33450160324,
+ "ledgerTotal": 1.33450160324,
+ "ledgerMatches": true,
+ "uniqueJobIds": true,
+ "unknownCostAttempts": 0
+}

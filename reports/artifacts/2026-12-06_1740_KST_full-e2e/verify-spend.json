@@ -1,0 +1,91 @@
+{
+ "priorVerifiedTotal": 1.30188257124,
+ "runs": [
+  {
+   "group": "CT-008 E2E pilot",
+   "file": "ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json",
+   "slurmJobId": null,
+   "usd": 0.032619032000000006,
+   "requestSumUsd": 0.032619031999999985,
+   "reportedUsd": 0.032619031999999985,
+   "requests": 504,
+   "unknownCostAttempts": 0,
+   "finished": true
+  },
+  {
+   "group": "CT-009 full E2E (246 new)",
+   "file": "ai899/outputs/2026-12-06_CT009_full-e2e/shard-0/e2e.json",
+   "slurmJobId": null,
+   "usd": 0.26155615199999993,
+   "requestSumUsd": 0.2615561519999997,
+   "reportedUsd": 0.2615561519999997,
+   "requests": 3474,
+   "unknownCostAttempts": 0,
+   "finished": true
+  },
+  {
+   "group": "CT-009 full E2E (246 new)",
+   "file": "ai899/outputs/2026-12-06_CT009_full-e2e/shard-1/e2e.json",
+   "slurmJobId": null,
+   "usd": 0.25937202800000136,
+   "requestSumUsd": 0.25937202799999937,
+   "reportedUsd": 0.25937202799999937,
+   "requests": 3563,
+   "unknownCostAttempts": 0,
+   "finished": true
+  },
+  {
+   "group": "CT-009 full E2E (246 new)",
+   "file": "ai899/outputs/2026-12-06_CT009_full-e2e/shard-2/e2e.json",
+   "slurmJobId": null,
+   "usd": 0.2589363399999992,
+   "requestSumUsd": 0.25893634000000015,
+   "reportedUsd": 0.25893634000000015,
+   "requests": 3414,
+   "unknownCostAttempts": 0,
+   "finished": true
+  },
+  {
+   "group": "CT-009 full E2E (246 new)",
+   "file": "ai899/outputs/2026-12-06_CT009_full-e2e/shard-3/e2e.json",
+   "slurmJobId": null,
+   "usd": 0.27056974000000056,
+   "requestSumUsd": 0.2705697400000002,
+   "reportedUsd": 0.2705697400000002,
+   "requests": 3501,
+   "unknownCostAttempts": 0,
+   "finished": true
+  },
+  {
+   "group": "CT-009 full E2E (246 new)",
+   "file": "ai899/outputs/2026-12-06_CT009_full-e2e/shard-4/e2e.json",
+   "slurmJobId": null,
+   "usd": 0.20837140000000143,
+   "requestSumUsd": 0.20837140000000046,
+   "reportedUsd": 0.20837140000000046,
+   "requests": 3031,
+   "unknownCostAttempts": 0,
+   "finished": true
+  },
+  {
+   "group": "CT-009 full E2E (246 new)",
+   "file": "ai899/outputs/2026-12-06_CT009_full-e2e/shard-5/e2e.json",
+   "slurmJobId": null,
+   "usd": 0.2540134479999997,
+   "requestSumUsd": 0.25401344800000003,
+   "reportedUsd": 0.25401344800000003,
+   "requests": 3498,
+   "unknownCostAttempts": 0,
+   "finished": true
+  }
+ ],
+ "ct008Total": 0.032619032,
+ "ct009NewTotal": 1.512819108,
+ "cumulative": 2.84732071124,
+ "ledgerTotal": 2.84732071124,
+ "ledgerMatches": true,
+ "uniqueJobIds": true,
+ "requestSumsMatch": true,
+ "allFinished": true,
+ "unknownCostAttempts": 0
+}

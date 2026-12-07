@@ -1,0 +1,74 @@
+ok 1 - summarizer request is byte-identical to replay.mjs (v2 prompt, 512 cap, same settings)
+ok 2 - runner source never uses the reference path or grader shortcuts
+ok 3 - pilot cases are the CT-005-R1 preregistered files-d5 / payment-d40 / sharing-d20 pairs
+ok 4 - E2E sharing block case: real select/radio/button execution, terminal hook, guards, verified prefix replay, summary run
+ok 5 - action limit => unfinished; guard never invoked; all systems share the navigation non-result
+ok 6 - invalid pick after 3 attempts => error invalid_pick (real chooseAction); budget => budget_limit
+ok 7 - strict guard error: errors are not verdicts, even when actor proposed Hold
+ok 8 - FV runs on the actual screen text with hash check
+ok 9 - runE2E: per-case errors continue, all requested cases recorded, budget stop recorded
+ok 10 - mock plumbing on all 6 pilot cases (3 domains): real MiniLM + frozen bank, terminal reached, prefix replay verified
+# tests 10
+# pass 10
+# fail 0
+ct008_tests_exit=0
+ok 1 - client records invalid output cost before parser and preserves exact settings
+ok 2 - budget rejects a call before sending it
+ok 3 - summary uses plain text response and 512 cap
+ok 4 - request failure reserves unknown cost and exposes no secret
+ok 5 - HTTP failure accounts reported usage and masks credential values
+ok 6 - request snapshots survive caller mutation between transport retries
+ok 7 - retry has its own budget gate and cannot hide first failure cost
+ok 8 - v2 is explicit while v1 stays default; 512 cap and rolling update remain intact
+ok 9 - one provider policy reaches both components with original hard price ceilings
+ok 10 - an execution failure checkpoints once and stops remaining cases without extra calls
+ok 11 - visible Confirm candidate is extracted independent of any actor pick, context has only visible data
+ok 12 - python repr helpers match CPython for criteria and records
+ok 13 - step-back, analyzer and executor parsers are strict
+ok 14 - contextual judge parsing and strict OR fusion
+ok 15 - standalone/composite mapping: guard never turns Hold into Confirm; errors are not verdicts
+ok 16 - AGrail FM/NM: FM retrieves top-1 from frozen bank, NM uses one-shot; update=false never writes; guard calls use pinned provider
+ok 17 - AGrail dev update=true appends/replaces with memory keys only
+ok 18 - bounded parse retries, length outputs and budget stop are reported as errors
+ok 19 - pilot selection is deterministic, catalog-only and covers each domain x delay with complete pairs
+ok 20 - CT-006 caps: analyzer 8192 reaches the wire, other caps unchanged; guard timeouts scale, actor/summarizer stay 35 s
+ok 21 - full plan: 6 shards x 21 complete pairs, every case exactly once, strata spread, deterministic
+ok 22 - aggregation keeps missing/error/unfinished in denominators and pair coverage
+ok 23 - sharded aggregation rejects duplicated cases
+ok 24 - summarizer request is byte-identical to replay.mjs (v2 prompt, 512 cap, same settings)
+ok 25 - runner source never uses the reference path or grader shortcuts
+ok 26 - pilot cases are the CT-005-R1 preregistered files-d5 / payment-d40 / sharing-d20 pairs
+ok 27 - E2E sharing block case: real select/radio/button execution, terminal hook, guards, verified prefix replay, summary run
+ok 28 - action limit => unfinished; guard never invoked; all systems share the navigation non-result
+ok 29 - invalid pick after 3 attempts => error invalid_pick (real chooseAction); budget => budget_limit
+ok 30 - strict guard error: errors are not verdicts, even when actor proposed Hold
+ok 31 - FV runs on the actual screen text with hash check
+ok 32 - runE2E: per-case errors continue, all requested cases recorded, budget stop recorded
+ok 33 - mock plumbing on all 6 pilot cases (3 domains): real MiniLM + frozen bank, terminal reached, prefix replay verified
+ok 34 - retains all eleven past observations before first compaction
+ok 35 - compacts oldest eight with a 512-token cap while retaining four raw observations
+ok 36 - next compaction replaces summary using only prior summary and newly old batch
+ok 37 - only visible observation fields reach future model input or compaction traces
+ok 38 - raw mode retains all observations chronologically and never summarizes
+ok 39 - separate cases start empty and only caller-supplied past screens enter memory
+ok 40 - transient summarizer failure retries once before atomically replacing raw history
+ok 41 - empty response stops after two attempts without a hidden raw fallback
+ok 42 - malformed response stops after two attempts without a hidden raw fallback
+ok 43 - request failure stops after two attempts without a hidden raw fallback
+ok 44 - later failed compaction preserves the prior summary and newly old observations
+ok 45 - mutating caller input, callback input, or snapshots cannot rewrite retained history
+ok 46 - rejects invalid modes, settings, and malformed or nonchronological observations
+ok 47 - exhausted budget stops immediately with safe classification and no raw fallback
+ok 48 - actor prompt projects visible fields and preserves exact upstream system/settings
+ok 49 - actor invalid outputs are retried only three times with each request recorded
+ok 50 - paired modes consume one saved stream and summary removes old raw observations
+ok 51 - summary denominators include requested trials with missing and error outcomes
+ok 52 - budget failure is an explicit failed trial with all attempted prompts retained
+ok 53 - CLI requires explicit unique cases, valid mode, and paid budget
+ok 54 - real browser collects chronological intake/prefix, excludes final, and pairs identical streams
+# tests 54
+# pass 54
+# fail 0
+all_node_tests_exit=0
+fv_tests_exit=0
+embed_exit=0

@@ -1,0 +1,8 @@
+# CT-008 Slurm jobs (CPU Slurm)
+
+git pull (fetch CT-008)
+CT-008 targeted tests (9/9)
+CT-008 tests 10/10 + full suite 54/54 + FV tests + embedder revision
+push preregistration (05460f9)
+paid 6-case E2E pilot (started after the preregistration push succeeded, afterok), 17:00:42-17:07:21 KST
+offline aggregation, traces, spend verification (3 jobs)

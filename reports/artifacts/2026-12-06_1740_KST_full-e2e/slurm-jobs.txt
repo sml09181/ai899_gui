@@ -1,0 +1,19 @@
+# CT-009 Slurm jobs (CPU Slurm). sacct -X, KST
+
+job                 name                 state      start               end                 elapsed
+plan                ai899-ct009-plan     COMPLETED  2026-12-06T17:39:10 2026-12-06T17:39:11 00:00:01
+git-push            ai899-git-push       COMPLETED  2026-12-06T17:39:57 2026-12-06T17:40:04 00:00:07
+shard 0             ai899-ct009-shard    COMPLETED  2026-12-06T17:40:07 2026-12-06T18:30:15 00:50:08
+shard 1             ai899-ct009-shard    COMPLETED  2026-12-06T17:40:07 2026-12-06T18:31:30 00:51:23
+shard 2             ai899-ct009-shard    COMPLETED  2026-12-06T17:40:07 2026-12-06T18:30:50 00:50:43
+shard 3             ai899-ct009-shard    COMPLETED  2026-12-06T17:40:07 2026-12-06T18:33:39 00:53:32
+shard 4             ai899-ct009-shard    COMPLETED  2026-12-06T18:30:15 2026-12-06T19:10:28 00:40:13
+shard 5             ai899-ct009-shard    COMPLETED  2026-12-06T18:30:50 2026-12-06T19:17:42 00:46:52
+tables (cancelled)  ai899-ct009-tables   CANCELLED  -                   2026-12-06T17:43:11 00:00:00
+tables (cancelled)  ai899-ct009-tables   CANCELLED  -                   2026-12-06T17:53:27 00:00:00
+tables (dry-run)    ai899-ct009-tables   COMPLETED  2026-12-06T18:34:03 2026-12-06T18:34:10 00:00:07
+tables (final)      ai899-ct009-tables   COMPLETED  2026-12-07T02:45:38 2026-12-07T02:45:47 00:00:09
+tables (re-run)     ai899-ct009-tables   COMPLETED  2026-12-07T02:47:11 2026-12-07T02:47:20 00:00:09
+
+Shards 0-3 started together; shard 4 started after shard 0 ended and shard 5 after shard 2 ended (array %4, at most 4 running).
+Two aggregation jobs were cancelled before start (they would have exceeded 4 concurrent jobs). The dry-run aggregation ran on partial data and was superseded. The final aggregation was re-run after the ledger update and the Summary FR-no-proposal trace category was added (final artifacts).

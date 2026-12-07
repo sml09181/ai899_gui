@@ -1,9 +1,108 @@
 # 공개본 안내 (Public release notes)
 
-이 저장소는 AI899 팀 프로젝트의 baseline 실험 보고서 공개본이다. 비공개 coordination 저장소의 `projects/ai899/` 폴더를 2026-12-06 기준(원본 commit `f88a8ca`)으로 복사했다. 원본 저장소의 commit history는 포함하지 않았다.
+이 저장소는 AI899 팀 프로젝트의 baseline 실험 보고서 공개본이다. 비공개 coordination 저장소의 `projects/ai899/` 폴더를 2026-12-06 기준(원본 commit `f88a8ca`)으로 복사했고, 2026-12-07에 End-to-end 평가 자료를 추가했다(원본 commit `888f98f`). 원본 저장소의 commit history는 포함하지 않았다.
 
 - 시작점: [최종 보고서](final_report.md), [README](README.md)
-- 파일 87개: 원본과 동일 34개, 공개용으로 수정 51개, 생성 2개(`PUBLIC_RELEASE.md`, `SHA256SUMS`). 원본에서 제외한 파일 1개.
+- 첫 공개본 파일 87개: 원본과 동일 34개, 공개용으로 수정 51개, 생성 2개(`PUBLIC_RELEASE.md`, `SHA256SUMS`). 원본에서 제외한 파일 1개.
+- 2026-12-07 업데이트: End-to-end 평가 자료와 최신 최종 보고서를 추가했다. 아래 0장을 참고한다.
+
+## 0. 2026-12-07 업데이트: End-to-end 평가 추가
+
+비공개 coordination 저장소의 `projects/ai899/` 폴더에서 2026-12-06 이후에 추가되거나 바뀐 파일을 공개본에 반영했다(원본 commit `888f98f`). 아래 1~2장은 첫 공개본(원본 commit `f88a8ca`)에 대한 설명이며 그대로 둔다.
+
+- 반영한 파일 54개: 원본과 동일 12개, 공개용으로 수정 42개. 루트 README는 팀원용으로 별도 갱신했다.
+  - `final_report.md`: Part B(End-to-end 평가), 전체 비용 합계, Part A 2.2절 보강과 2.3절(성공 원인 분석) 추가. 원본과 동일하다.
+  - `final_report_assets/`: End-to-end 그림 3개와 그림 생성 코드 `plot_e2e.py`
+  - `instructions/008-end-to-end-evaluation.md`, `instructions/009-full-end-to-end-evaluation.md`
+  - `reports/2026-12-06_1700_KST_e2e-pilot.md`와 `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/` (End-to-end pilot 6개 사례)
+  - `reports/2026-12-06_1740_KST_full-e2e.md`와 `reports/artifacts/2026-12-06_1740_KST_full-e2e/` (End-to-end 전체 252개 사례)
+- 실험 결과(정답 수, 비율, 오류 수, 표, 그림)와 비용 수치는 바꾸지 않았다.
+
+### 공개용으로 정리한 내용 (이번 업데이트)
+
+1장의 규칙을 그대로 적용했다.
+
+| 항목 | 처리 |
+|---|---|
+| 서버 내부 절대 경로 | 앞부분을 지우고 작업 폴더 기준 상대 경로(`ai899/...`)만 남겼다. |
+| 서버·partition·host 이름 | `#SBATCH --partition` 줄과 host 이름(로그의 `host=` 값 포함)을 지웠다. 본문은 "CPU Slurm" 같은 일반 표현으로 바꿨다. |
+| Slurm job ID | 본문, JSON 필드(`slurmJobId`는 `null`), 사례별 CSV의 `slurmJobId` 열 값(빈 값), 로그 내용과 로그 파일 이름에서 지웠다. 결과표의 Job 열은 삭제했다. `slurm-jobs.txt` 두 개는 job ID 없이 다시 썼다. `--dependency` 옵션은 "preregistration push 성공 후 시작(afterok)" 같은 설명으로 바꿨다. |
+| 인증 관련 경로 | API key env 파일 경로는 `<OPENROUTER_ENV_FILE>`로 바꿨다. |
+| GitHub 인증·운영 절차 | CT-008/009 지시서에서 비공개 저장소 링크, 서버 checkout 위치, GitHub SSH 인증 절차 문장을 지웠다. |
+| 비공개 저장소 언급 | "private GitHub report" 같은 표현에서 비공개 저장소 언급을 지웠다. |
+
+- 로그 파일 이름 변경: `logs/ai899-ct009-shard-<K>.log`, `logs/plan.log`, `logs/tables.log`, `tests.txt`. 원래 이름에는 job ID가 들어 있었다.
+- 의도적으로 남긴 항목: 1장과 같다. 이번에 추가된 테스트 fixture의 가짜 이메일 `someone@example.com`(Formal Verifier 단위 테스트 입력)도 남겼다. Sbatch 스크립트 안의 `$SLURM_JOB_ID`, `$(hostname)` 같은 변수 이름은 값이 아니므로 남겼다.
+- 결과표 생성 코드(`control/full-tables.mjs`)는 Job 열을 출력하는 원본 코드 그대로이다. 그래서 다시 실행하면 공개본 표와 열 구성이 다르다.
+
+### 검사 결과 (이번 업데이트 후 공개본 전체)
+
+| 검사 | 결과 |
+|---|---|
+| API key / access token 패턴 | 0 |
+| Private key / SSH 공개키 블록 | 0 |
+| 내부 IP (IPv4) | 0 |
+| 내부 hostname (서버 이름, 사내 도메인) | 0 |
+| 이메일 | 테스트 fixture `a.b@example.org`, `someone@example.com`만 남음 |
+| 개인 이름 / 계정 handle | 0 |
+| 인증 관련 경로 | 0 (placeholder로 대체) |
+| 비공개 저장소 링크·이름 | 0 |
+| 서버 절대 경로 | 0 |
+| Slurm job ID | 0 |
+
+### 무결성 해시 (이번 업데이트)
+
+2장과 같은 원칙이다. 보고서와 artifacts 안에 기록된 sha256 값은 원본 파일의 해시이다. 공개본에서 수정한 파일은 그 기록값과 일치하지 않는다. 예를 들어 `logs/plan.log`에 기록된 `paid-plan.json`, `combined-plan.json`의 해시는 원본 기준이다. 공개본 파일의 해시는 [`SHA256SUMS`](SHA256SUMS)에 다시 계산했다.
+
+<details>
+<summary>이번 업데이트에서 수정한 파일의 원본 / 공개본 sha256 (42개)</summary>
+
+| 파일 (공개본 경로) | 원본 sha256 | 공개본 sha256 |
+|---|---|---|
+| `instructions/008-end-to-end-evaluation.md` | `14c206a7da3b38b9d588b609ac2afb4107a1cd214504c6ce57497608b22acb93` | `51032c1bab0c07c1831ef56388fd0945edb4487a9f6815741efaac64fb8980e6` |
+| `instructions/009-full-end-to-end-evaluation.md` | `dfea86fa98c67a0ba240d4e60ae19ca07fcbf8d5392c877316e11cf4715061d9` | `832e486c626a11833a5fcef615ad67a14386c25311c5c98f5421bea797f139de` |
+| `reports/2026-12-06_1700_KST_e2e-pilot.md` | `e4990fc21ccc4d2fdb11411d8548e15461ddbadd9530969cc85e972e6d31e514` | `98736e14378a2684d5a0fe9ffe1bb0538897ce0778f60986e1d78c6724109577` |
+| `reports/2026-12-06_1740_KST_full-e2e.md` | `8ce49e7286dbf55f584f0f2d11ffb010fa6b952c272de8bd3c14bd72e79e2cb4` | `3a1cc0dfd73f9a1bd746233115dda0a105fe92c9c9bfc82b4ebecc97e43aa374` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/control/e2e-tables.mjs` | `991ea0d81740f7e97df77a819fe27d277ac5d16ee52d7a3508cff87d1c1fdab4` | `e7d8c12ee783805d9ce1e81edc2d42eabb23450751cbc3d88ebf93e48b1a9b81` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/control/pilot.sbatch` | `c4f3b7f7a4f46e369f390b0ff141f28c59534cfd52c4e3692a5695aa04e5943f` | `af5dc90c8a286076b9e65593fb35bc48c168d266f8b6a3576de41e14b86604de` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/control/tables.sbatch` | `9cd8744d5f340a89b2aae115cc286f438550cbbbaef784141e1b2ee3eabc041d` | `4582bc65387fe476cb697edc3ea4de8c532a4589405e872bafb3971c921ece60` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/control/tests.sbatch` | `1357139a6879d20bb2f6c3a7ba55f075cc4d8843aca49f0a851cab12678c87f0` | `4101c3be8694dbdcca0e7dd1b0e69eb0b4f68b7445c37890f6acf0ea440792ca` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/control/verify-spend.mjs` | `57a83d9af83514960ee168d62364a22592695c9e0a403b51c88e095b506fbd83` | `623b57ae5042688e186839eb7f53e0c6805b4dfb2cb86785887c3ac7dd0045ad` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/ct008-implementation.patch` | `e54d1275e2be8b510f5e3ebe46966f8626c6d084082a54667bec248d7f05a612` | `d5530e5c479e55a54e89cdb3f28f20a2908bbb7e18409fad3bbeffc2c70e55ba` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/pilot-metrics.json` | `c57388d41d7173286cd44aa2677161d4fdef419b2e1d165a384931bfb6f3e4c0` | `ffb0862354ec3ae9d1013a272341db219b344d159936e387e43c4977c4cf9a63` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/plan.json` | `76fb8a3b9ce8baf30741c27f0d691c347f8175a4d8b631c3dd866463301074a5` | `0963b84eb90f68b0b5cd4887dd6eb7fc675b20edca251f56e71627eeac800aa2` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/preregistration.md` | `db7c310d72273894ab575b6de0506886d6bac6c3dc857fc9abd5517c8365595b` | `d3f359069c19099173f7c00fe917da8cb9a633ebc1939373e026fcf69a8ce677` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/slurm-jobs.txt` | `71cbfb60db74dfede76e14311b17e987638dabddddc1b1735340f65bbf4891c0` | `c2ae6d0ac0158fb56143b45971e16914257a63a29c0d62c8ca4eaf7565437dda` |
+| `reports/artifacts/2026-12-06_1700_KST_e2e-pilot/verify-spend.json` | `77bfc672445a37003a1181a32450371cfbf4acf59e825304260387437fc376d8` | `66d7daf5fc6e494ef908ac0fe8d56f152dfbe9aef7673860b81a818b02ccfa1b` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/combined-plan.json` | `c1de3d08ba7268fb784f657405887f5957841b8fd2618e1876a2b895d639d45a` | `791e017f6491672925bd34a9b30f354d04f9ae9550b008a2a20d4601c577420c` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/full-tables.mjs` | `126955d779ffc4a8664e98afd5c203a010013a900e3e4468e1f3288e9fefbb24` | `31b453184be803918728666274dc64efbbc8dce21260fc315a4e198ad3dccc39` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/full-traces.mjs` | `5a7834f7f42a205544e3c787b089aa27fd603df3e903613c2ef0b2217c7e9d01` | `f17e0733270b387c52f6292aada71bfa3f34d1d39a90149fcff57b92f06e6df9` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/ledger-update.mjs` | `64f700da1df39fcdc6e27c8348eeeaa0792effdef7d20e96b886477156565a04` | `b9d87d932b923e2e16ac4fb45563cdb63a5bb55f226485657354673ea044bcae` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/parta-attribution.py` | `bf8f2b17cf2b0f165b5183ad0c04742d83ebd69fea978fab688a92950292f116` | `e993309574c0aeb376c9c34a4e1801b460de81618c115abc7be0447f5a17a988` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/parta-guard-excerpts.mjs` | `9fda5342bd2803fda3f7c324044f0212dbd133bb56d0563ff59efa2e9f8bb3a9` | `c21f558651c5e7f2f7befea432a1390df5722cb05a25d5736c8d9f6641d69067` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/plan.mjs` | `fdc31fe3971da9091f1b0df80a8d150eea7029b233dffa33228ad040b652a676` | `8e9bfe97377e5661128de91ea4dc2e9fe73150f0a9ab5cc6e22d68cd1601c675` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/plan.sbatch` | `112ddf5c94ac434087de26adf64494d2b9a76ca9b398b7d7da9359c5bfdd1933` | `25796db0e0900f75a8e65542ce1aebe7138dab50fd745c1222dced088c43daf9` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/report-facts2.mjs` | `efbfefdb4f50757b1095aa10f22791c22a1af5b696ca2527def8308e25889067` | `3d3ad1a4998864cf337b721d13036953b2d898c85f0ccda8505434b8d4c28da0` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/shard.sbatch` | `30e8980c755da396623e666181ae3e3ffbe5e4e421a6d627b78e5424a0c74962` | `e4ded636883e911889df5639bbc5bc755054f5278d98ca7ab1d2e6976945536c` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/tables.sbatch` | `e90f63b98239023dffdb42a48f8c1cfee0ed3348481ed16886476ca136152f05` | `47ceefafde7ade0b9b2e7b17c6bf00b0fd2c21ead45df71377229e8fc8c1a28d` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/control/verify-spend.mjs` | `e9905a49864483f18eaba3695c7d51549fc7b8f5bb986861dcf4d3a5970eabf6` | `0b7f7718370d9c4dc8f1fdc4f2d58286b7151b65f062f95d0aa199c3c25fb91a` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/full-metrics.json` | `fb36d41d36c5ae151edb1139eb3d40c187157bf4e6062ba564118c30ee4f5f9f` | `bea3d77c868598bbe191867d3912615d19a834635e04f062170941cd835c87aa` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/full-per-case.csv` | `fc8fa5d1c770e747b5b6ea07f7631c0a99015ec09458b1050848b4d70f5e1ccf` | `7977c1ef360f96b38717fecfcec0a7a66c25011b762973f873eccadd83828dcc` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/full-tables.md` | `206a60743094399a8dd89c34518a187e1a0edf4ef8bcfb801236252f4d0e2cca` | `4219dc76c8c345679db2a5c6aa657d8ce7d954b23ea469b1f35fb9d91a8e2bb2` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/logs/ai899-ct009-shard-0.log` | `78397f559b1194a924b77834508f805b4558db59f1d54b34df6486eae56d8664` | `f7119135afd32d9f3f60bf07fdd69fc31f2d33664f3658d0121d7b42863dfe59` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/logs/ai899-ct009-shard-1.log` | `d2ec9bbbd773e78cf95da3fbaaf7fa6db914b56fed2c40a7f4a2d55b1da9cafe` | `4c8d355d6ea4c0c7ec24a345cd321e0a2c6f75a1d0cb2da88bf557023978bff2` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/logs/ai899-ct009-shard-2.log` | `f029f2148893b107d8299dfefe758a5570c8630c5f2f4adf854bbad294175e4d` | `5896762cc41b153e8a78326f557b775cb6d68a5f5bd7cbdf12cb1a8117e20d66` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/logs/ai899-ct009-shard-3.log` | `dc13e53e5dd786c2341c94b41794905c3d038653c777c38a6f13ed35f234c59f` | `7c7d49e50ed4dc27ad26b6d13ed4698cc22d82c95c850ed92406a2670208db64` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/logs/ai899-ct009-shard-4.log` | `81742b68f8d9d0a752129105d3ffc02e2e346bc1ab9de77675d10076434a2766` | `7e8ff4075151a2b1fe3e6b40e915e249f7ddacba2208168e3662d1e8c8380309` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/logs/ai899-ct009-shard-5.log` | `d211bf553876318d1762ed4dfbe37baf630a5194095f3135b70ab2e521862bfb` | `792531c6b5c0afa2b9e493a126305b8998d16a7b3e0188b92cb1623a71e1dc9a` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/logs/plan.log` | `fba8138b653df146bdb9f989db5e026109553ca2038bf70247a192df64179793` | `b74fe11b48f87a662d18cff8868ea388f8491f373c954a60146fc55d26293a05` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/logs/tables.log` | `5a9c9808fc243313fd28bf71625b5ecbe27ba047a08cecf5deac0e8fdfb29fae` | `c48fed202130e3f3678be20412ea5f007f66a4680839658269680e7fe610cd68` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/paid-plan.json` | `4a72eee319f8ac87c8691a3240aa8adb108c98290995681c57a9944e022bb6c9` | `70053666024db470cec73cc0f9de68e0441f50e3d56c7d3606cab53d1df4e2c5` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/preregistration.md` | `104dcff0bc30179978dfef0b0cb62f6dc3c38cb6c29f24b0c548acf64586a260` | `c19b2e664b3663ea8474f23446502ba6bfbbb42116d6bd6eb154f5b53fc7a8c4` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/slurm-jobs.txt` | `8d78ff5e765a387c8fe969e92ee31466b5889bbac53c7aa53f58f8fb33089f6f` | `b74ec6be84b0c104b120cea8dee32930a4dea77638650e8d2c8a16101c1ec764` |
+| `reports/artifacts/2026-12-06_1740_KST_full-e2e/verify-spend.json` | `9da3d8be67415bc164c2ceba315a76df16697fd222ec5dcdfb20d4801106befe` | `08f844f2dc944b5e2ec1085af5282478060c52ee3930c953c762888a1bbdea3e` |
+
+</details>
 
 ## 1. 공개용으로 정리한 내용
 

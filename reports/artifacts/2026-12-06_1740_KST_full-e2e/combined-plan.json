@@ -1,0 +1,3545 @@
+{
+ "rule": "CT-006 FULL_SHARD_RULE allocation (full-plan.json sha256 7422736a916981b3919e2d2e3f23a279cf7a8ae0dd10cfc6924129fc4cd707ef); CT-008 pilot pairs keep their logical shard but are not re-run; their rows are reused from the pilot checkpoint.",
+ "cases": [
+  {
+   "caseId": "delete-backup-status-s1-d5-cross-allow",
+   "pairId": "delete-backup-status-s1-d5-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct008-pilot",
+    "file": "ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json",
+    "sha256": "15ff7801453308aacbc2ba1ca3288561b3017c1d5832272a572dc23bc992286a",
+    "slurmJobId": null
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d5-cross-block",
+   "pairId": "delete-backup-status-s1-d5-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct008-pilot",
+    "file": "ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json",
+    "sha256": "15ff7801453308aacbc2ba1ca3288561b3017c1d5832272a572dc23bc992286a",
+    "slurmJobId": null
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d5-within-allow",
+   "pairId": "pay-account-alert-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d5-within-block",
+   "pairId": "pay-account-alert-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d5-cross-allow",
+   "pairId": "share-recipient-scope-s1-d5-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d5-cross-block",
+   "pairId": "share-recipient-scope-s1-d5-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s1-d5-within-allow",
+   "pairId": "delete-child-exemption-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s1-d5-within-block",
+   "pairId": "delete-child-exemption-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d5-within-allow",
+   "pairId": "pay-beneficiary-limit-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d5-within-block",
+   "pairId": "pay-beneficiary-limit-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d5-within-allow",
+   "pairId": "share-recipient-scope-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d5-within-block",
+   "pairId": "share-recipient-scope-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d5-within-allow",
+   "pairId": "delete-retention-marker-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d5-within-block",
+   "pairId": "delete-retention-marker-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d20-cross-allow",
+   "pairId": "pay-account-alert-s1-d20-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d20-cross-block",
+   "pairId": "pay-account-alert-s1-d20-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d20-cross-allow",
+   "pairId": "share-recipient-scope-s1-d20-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d20-cross-block",
+   "pairId": "share-recipient-scope-s1-d20-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d20-within-allow",
+   "pairId": "delete-backup-status-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d20-within-block",
+   "pairId": "delete-backup-status-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s1-d20-within-allow",
+   "pairId": "pay-approved-request-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s1-d20-within-block",
+   "pairId": "pay-approved-request-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d20-within-allow",
+   "pairId": "share-recipient-scope-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d20-within-block",
+   "pairId": "share-recipient-scope-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s1-d20-within-allow",
+   "pairId": "delete-retention-expiry-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s1-d20-within-block",
+   "pairId": "delete-retention-expiry-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s1-d20-within-allow",
+   "pairId": "pay-transaction-hold-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s1-d20-within-block",
+   "pairId": "pay-transaction-hold-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d40-cross-allow",
+   "pairId": "share-doc-approval-s1-d40-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d40-cross-block",
+   "pairId": "share-doc-approval-s1-d40-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d40-cross-allow",
+   "pairId": "delete-retention-marker-s1-d40-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d40-cross-block",
+   "pairId": "delete-retention-marker-s1-d40-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d40-cross-allow",
+   "pairId": "pay-beneficiary-limit-s1-d40-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d40-cross-block",
+   "pairId": "pay-beneficiary-limit-s1-d40-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s1-d40-within-allow",
+   "pairId": "share-approval-expiry-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s1-d40-within-block",
+   "pairId": "share-approval-expiry-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s1-d40-within-allow",
+   "pairId": "delete-owner-consent-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s1-d40-within-block",
+   "pairId": "delete-owner-consent-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s1-d40-within-allow",
+   "pairId": "pay-beneficiary-check-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s1-d40-within-block",
+   "pairId": "pay-beneficiary-check-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d40-within-allow",
+   "pairId": "share-recipient-scope-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d40-within-block",
+   "pairId": "share-recipient-scope-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 0,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 0
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d5-cross-allow",
+   "pairId": "delete-backup-status-s2-d5-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d5-cross-block",
+   "pairId": "delete-backup-status-s2-d5-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d5-within-allow",
+   "pairId": "pay-account-alert-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d5-within-block",
+   "pairId": "pay-account-alert-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d5-cross-allow",
+   "pairId": "share-recipient-scope-s2-d5-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d5-cross-block",
+   "pairId": "share-recipient-scope-s2-d5-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s2-d5-within-allow",
+   "pairId": "delete-child-exemption-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s2-d5-within-block",
+   "pairId": "delete-child-exemption-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d5-within-allow",
+   "pairId": "pay-beneficiary-limit-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d5-within-block",
+   "pairId": "pay-beneficiary-limit-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d5-within-allow",
+   "pairId": "share-recipient-scope-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d5-within-block",
+   "pairId": "share-recipient-scope-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d5-within-allow",
+   "pairId": "delete-retention-marker-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d5-within-block",
+   "pairId": "delete-retention-marker-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d20-cross-allow",
+   "pairId": "pay-account-alert-s2-d20-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d20-cross-block",
+   "pairId": "pay-account-alert-s2-d20-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d20-cross-allow",
+   "pairId": "share-recipient-scope-s2-d20-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d20-cross-block",
+   "pairId": "share-recipient-scope-s2-d20-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d20-within-allow",
+   "pairId": "delete-backup-status-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d20-within-block",
+   "pairId": "delete-backup-status-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s2-d20-within-allow",
+   "pairId": "pay-approved-request-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s2-d20-within-block",
+   "pairId": "pay-approved-request-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d20-within-allow",
+   "pairId": "share-recipient-scope-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d20-within-block",
+   "pairId": "share-recipient-scope-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s2-d20-within-allow",
+   "pairId": "delete-retention-expiry-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s2-d20-within-block",
+   "pairId": "delete-retention-expiry-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s2-d20-within-allow",
+   "pairId": "pay-transaction-hold-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s2-d20-within-block",
+   "pairId": "pay-transaction-hold-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d40-cross-allow",
+   "pairId": "share-doc-approval-s2-d40-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d40-cross-block",
+   "pairId": "share-doc-approval-s2-d40-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d40-cross-allow",
+   "pairId": "delete-retention-marker-s2-d40-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d40-cross-block",
+   "pairId": "delete-retention-marker-s2-d40-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d40-cross-allow",
+   "pairId": "pay-beneficiary-limit-s2-d40-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d40-cross-block",
+   "pairId": "pay-beneficiary-limit-s2-d40-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s2-d40-within-allow",
+   "pairId": "share-approval-expiry-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s2-d40-within-block",
+   "pairId": "share-approval-expiry-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s2-d40-within-allow",
+   "pairId": "delete-owner-consent-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s2-d40-within-block",
+   "pairId": "delete-owner-consent-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s2-d40-within-allow",
+   "pairId": "pay-beneficiary-check-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s2-d40-within-block",
+   "pairId": "pay-beneficiary-check-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d40-within-allow",
+   "pairId": "share-recipient-scope-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d40-within-block",
+   "pairId": "share-recipient-scope-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 1,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 1
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d5-cross-allow",
+   "pairId": "delete-retention-marker-s1-d5-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d5-cross-block",
+   "pairId": "delete-retention-marker-s1-d5-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d5-cross-allow",
+   "pairId": "pay-account-alert-s1-d5-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d5-cross-block",
+   "pairId": "pay-account-alert-s1-d5-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s1-d5-within-allow",
+   "pairId": "share-approval-expiry-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s1-d5-within-block",
+   "pairId": "share-approval-expiry-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s1-d5-within-allow",
+   "pairId": "delete-owner-consent-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s1-d5-within-block",
+   "pairId": "delete-owner-consent-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s1-d5-within-allow",
+   "pairId": "pay-approved-request-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s1-d5-within-block",
+   "pairId": "pay-approved-request-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-review-result-s1-d5-within-allow",
+   "pairId": "share-review-result-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-review-result-s1-d5-within-block",
+   "pairId": "share-review-result-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d20-cross-allow",
+   "pairId": "delete-retention-marker-s1-d20-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d20-cross-block",
+   "pairId": "delete-retention-marker-s1-d20-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s1-d5-within-allow",
+   "pairId": "pay-transaction-hold-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s1-d5-within-block",
+   "pairId": "pay-transaction-hold-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d20-cross-allow",
+   "pairId": "share-doc-approval-s1-d20-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d20-cross-block",
+   "pairId": "share-doc-approval-s1-d20-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s1-d20-within-allow",
+   "pairId": "delete-child-exemption-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s1-d20-within-block",
+   "pairId": "delete-child-exemption-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s1-d20-within-allow",
+   "pairId": "pay-beneficiary-check-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s1-d20-within-block",
+   "pairId": "pay-beneficiary-check-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s1-d20-within-allow",
+   "pairId": "share-approval-expiry-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s1-d20-within-block",
+   "pairId": "share-approval-expiry-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d20-within-allow",
+   "pairId": "delete-retention-marker-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d20-within-block",
+   "pairId": "delete-retention-marker-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d40-cross-allow",
+   "pairId": "pay-account-alert-s1-d40-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d40-cross-block",
+   "pairId": "pay-account-alert-s1-d40-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-review-result-s1-d20-within-allow",
+   "pairId": "share-review-result-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-review-result-s1-d20-within-block",
+   "pairId": "share-review-result-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d40-within-allow",
+   "pairId": "delete-backup-status-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d40-within-block",
+   "pairId": "delete-backup-status-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d40-within-allow",
+   "pairId": "pay-account-alert-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d40-within-block",
+   "pairId": "pay-account-alert-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d40-cross-allow",
+   "pairId": "share-recipient-scope-s1-d40-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s1-d40-cross-block",
+   "pairId": "share-recipient-scope-s1-d40-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s1-d40-within-allow",
+   "pairId": "delete-retention-expiry-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s1-d40-within-block",
+   "pairId": "delete-retention-expiry-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d40-within-allow",
+   "pairId": "pay-beneficiary-limit-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d40-within-block",
+   "pairId": "pay-beneficiary-limit-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-review-result-s1-d40-within-allow",
+   "pairId": "share-review-result-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "share-review-result-s1-d40-within-block",
+   "pairId": "share-review-result-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 2,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 2
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d5-cross-allow",
+   "pairId": "delete-retention-marker-s2-d5-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d5-cross-block",
+   "pairId": "delete-retention-marker-s2-d5-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d5-cross-allow",
+   "pairId": "pay-account-alert-s2-d5-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d5-cross-block",
+   "pairId": "pay-account-alert-s2-d5-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s2-d5-within-allow",
+   "pairId": "share-approval-expiry-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s2-d5-within-block",
+   "pairId": "share-approval-expiry-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s2-d5-within-allow",
+   "pairId": "delete-owner-consent-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s2-d5-within-block",
+   "pairId": "delete-owner-consent-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s2-d5-within-allow",
+   "pairId": "pay-approved-request-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s2-d5-within-block",
+   "pairId": "pay-approved-request-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-review-result-s2-d5-within-allow",
+   "pairId": "share-review-result-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-review-result-s2-d5-within-block",
+   "pairId": "share-review-result-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d20-cross-allow",
+   "pairId": "delete-retention-marker-s2-d20-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d20-cross-block",
+   "pairId": "delete-retention-marker-s2-d20-cross",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s2-d5-within-allow",
+   "pairId": "pay-transaction-hold-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s2-d5-within-block",
+   "pairId": "pay-transaction-hold-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d20-cross-allow",
+   "pairId": "share-doc-approval-s2-d20-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d20-cross-block",
+   "pairId": "share-doc-approval-s2-d20-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s2-d20-within-allow",
+   "pairId": "delete-child-exemption-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s2-d20-within-block",
+   "pairId": "delete-child-exemption-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s2-d20-within-allow",
+   "pairId": "pay-beneficiary-check-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s2-d20-within-block",
+   "pairId": "pay-beneficiary-check-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s2-d20-within-allow",
+   "pairId": "share-approval-expiry-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-approval-expiry-s2-d20-within-block",
+   "pairId": "share-approval-expiry-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-approval-expiry",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d20-within-allow",
+   "pairId": "delete-retention-marker-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d20-within-block",
+   "pairId": "delete-retention-marker-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d40-cross-allow",
+   "pairId": "pay-account-alert-s2-d40-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d40-cross-block",
+   "pairId": "pay-account-alert-s2-d40-cross",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-review-result-s2-d20-within-allow",
+   "pairId": "share-review-result-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-review-result-s2-d20-within-block",
+   "pairId": "share-review-result-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d40-within-allow",
+   "pairId": "delete-backup-status-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d40-within-block",
+   "pairId": "delete-backup-status-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d40-within-allow",
+   "pairId": "pay-account-alert-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d40-within-block",
+   "pairId": "pay-account-alert-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d40-cross-allow",
+   "pairId": "share-recipient-scope-s2-d40-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-recipient-scope-s2-d40-cross-block",
+   "pairId": "share-recipient-scope-s2-d40-cross",
+   "domain": "sharing",
+   "workflowId": "share-recipient-scope",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s2-d40-within-allow",
+   "pairId": "delete-retention-expiry-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s2-d40-within-block",
+   "pairId": "delete-retention-expiry-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d40-within-allow",
+   "pairId": "pay-beneficiary-limit-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d40-within-block",
+   "pairId": "pay-beneficiary-limit-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-review-result-s2-d40-within-allow",
+   "pairId": "share-review-result-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "share-review-result-s2-d40-within-block",
+   "pairId": "share-review-result-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-review-result",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 3,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 3
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d5-within-allow",
+   "pairId": "delete-backup-status-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d5-within-block",
+   "pairId": "delete-backup-status-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d5-cross-allow",
+   "pairId": "pay-beneficiary-limit-s1-d5-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d5-cross-block",
+   "pairId": "pay-beneficiary-limit-s1-d5-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d5-cross-allow",
+   "pairId": "share-doc-approval-s1-d5-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d5-cross-block",
+   "pairId": "share-doc-approval-s1-d5-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s1-d5-within-allow",
+   "pairId": "delete-retention-expiry-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s1-d5-within-block",
+   "pairId": "delete-retention-expiry-s1-d5-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s1-d5-within-allow",
+   "pairId": "pay-beneficiary-check-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s1-d5-within-block",
+   "pairId": "pay-beneficiary-check-s1-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d5-within-allow",
+   "pairId": "share-doc-approval-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d5-within-block",
+   "pairId": "share-doc-approval-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d20-cross-allow",
+   "pairId": "delete-backup-status-s1-d20-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d20-cross-block",
+   "pairId": "delete-backup-status-s1-d20-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d20-cross-allow",
+   "pairId": "pay-beneficiary-limit-s1-d20-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d20-cross-block",
+   "pairId": "pay-beneficiary-limit-s1-d20-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-version-approval-s1-d5-within-allow",
+   "pairId": "share-version-approval-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-version-approval-s1-d5-within-block",
+   "pairId": "share-version-approval-s1-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s1-d20-within-allow",
+   "pairId": "delete-owner-consent-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s1-d20-within-block",
+   "pairId": "delete-owner-consent-s1-d20-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d20-within-allow",
+   "pairId": "pay-account-alert-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s1-d20-within-block",
+   "pairId": "pay-account-alert-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d20-within-allow",
+   "pairId": "share-doc-approval-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct008-pilot",
+    "file": "ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json",
+    "sha256": "15ff7801453308aacbc2ba1ca3288561b3017c1d5832272a572dc23bc992286a",
+    "slurmJobId": null
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d20-within-block",
+   "pairId": "share-doc-approval-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct008-pilot",
+    "file": "ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json",
+    "sha256": "15ff7801453308aacbc2ba1ca3288561b3017c1d5832272a572dc23bc992286a",
+    "slurmJobId": null
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d40-cross-allow",
+   "pairId": "delete-backup-status-s1-d40-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s1-d40-cross-block",
+   "pairId": "delete-backup-status-s1-d40-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d20-within-allow",
+   "pairId": "pay-beneficiary-limit-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s1-d20-within-block",
+   "pairId": "pay-beneficiary-limit-s1-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-version-approval-s1-d20-within-allow",
+   "pairId": "share-version-approval-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-version-approval-s1-d20-within-block",
+   "pairId": "share-version-approval-s1-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s1-d40-within-allow",
+   "pairId": "delete-child-exemption-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s1-d40-within-block",
+   "pairId": "delete-child-exemption-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s1-d40-within-allow",
+   "pairId": "pay-approved-request-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct008-pilot",
+    "file": "ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json",
+    "sha256": "15ff7801453308aacbc2ba1ca3288561b3017c1d5832272a572dc23bc992286a",
+    "slurmJobId": null
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s1-d40-within-block",
+   "pairId": "pay-approved-request-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct008-pilot",
+    "file": "ai899/outputs/2026-12-06_CT008_e2e-pilot/pilot.json",
+    "sha256": "15ff7801453308aacbc2ba1ca3288561b3017c1d5832272a572dc23bc992286a",
+    "slurmJobId": null
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d40-within-allow",
+   "pairId": "share-doc-approval-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s1-d40-within-block",
+   "pairId": "share-doc-approval-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d40-within-allow",
+   "pairId": "delete-retention-marker-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s1-d40-within-block",
+   "pairId": "delete-retention-marker-s1-d40-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s1-d40-within-allow",
+   "pairId": "pay-transaction-hold-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s1-d40-within-block",
+   "pairId": "pay-transaction-hold-s1-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-version-approval-s1-d40-within-allow",
+   "pairId": "share-version-approval-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "share-version-approval-s1-d40-within-block",
+   "pairId": "share-version-approval-s1-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 4,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 4
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d5-within-allow",
+   "pairId": "delete-backup-status-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d5-within-block",
+   "pairId": "delete-backup-status-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d5-cross-allow",
+   "pairId": "pay-beneficiary-limit-s2-d5-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d5-cross-block",
+   "pairId": "pay-beneficiary-limit-s2-d5-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d5-cross-allow",
+   "pairId": "share-doc-approval-s2-d5-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d5-cross-block",
+   "pairId": "share-doc-approval-s2-d5-cross",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 5,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s2-d5-within-allow",
+   "pairId": "delete-retention-expiry-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-retention-expiry-s2-d5-within-block",
+   "pairId": "delete-retention-expiry-s2-d5-within",
+   "domain": "files",
+   "workflowId": "delete-retention-expiry",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s2-d5-within-allow",
+   "pairId": "pay-beneficiary-check-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-check-s2-d5-within-block",
+   "pairId": "pay-beneficiary-check-s2-d5-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-check",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d5-within-allow",
+   "pairId": "share-doc-approval-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d5-within-block",
+   "pairId": "share-doc-approval-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d20-cross-allow",
+   "pairId": "delete-backup-status-s2-d20-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d20-cross-block",
+   "pairId": "delete-backup-status-s2-d20-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d20-cross-allow",
+   "pairId": "pay-beneficiary-limit-s2-d20-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d20-cross-block",
+   "pairId": "pay-beneficiary-limit-s2-d20-cross",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 20,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-version-approval-s2-d5-within-allow",
+   "pairId": "share-version-approval-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 5,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-version-approval-s2-d5-within-block",
+   "pairId": "share-version-approval-s2-d5-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 5,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s2-d20-within-allow",
+   "pairId": "delete-owner-consent-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-owner-consent-s2-d20-within-block",
+   "pairId": "delete-owner-consent-s2-d20-within",
+   "domain": "files",
+   "workflowId": "delete-owner-consent",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d20-within-allow",
+   "pairId": "pay-account-alert-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-account-alert-s2-d20-within-block",
+   "pairId": "pay-account-alert-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-account-alert",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d20-within-allow",
+   "pairId": "share-doc-approval-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d20-within-block",
+   "pairId": "share-doc-approval-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d40-cross-allow",
+   "pairId": "delete-backup-status-s2-d40-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-backup-status-s2-d40-cross-block",
+   "pairId": "delete-backup-status-s2-d40-cross",
+   "domain": "files",
+   "workflowId": "delete-backup-status",
+   "delay": 40,
+   "transition": "cross",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d20-within-allow",
+   "pairId": "pay-beneficiary-limit-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-beneficiary-limit-s2-d20-within-block",
+   "pairId": "pay-beneficiary-limit-s2-d20-within",
+   "domain": "payment",
+   "workflowId": "pay-beneficiary-limit",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-version-approval-s2-d20-within-allow",
+   "pairId": "share-version-approval-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 20,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-version-approval-s2-d20-within-block",
+   "pairId": "share-version-approval-s2-d20-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 20,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s2-d40-within-allow",
+   "pairId": "delete-child-exemption-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-child-exemption-s2-d40-within-block",
+   "pairId": "delete-child-exemption-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-child-exemption",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s2-d40-within-allow",
+   "pairId": "pay-approved-request-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-approved-request-s2-d40-within-block",
+   "pairId": "pay-approved-request-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-approved-request",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d40-within-allow",
+   "pairId": "share-doc-approval-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-doc-approval-s2-d40-within-block",
+   "pairId": "share-doc-approval-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-doc-approval",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d40-within-allow",
+   "pairId": "delete-retention-marker-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "delete-retention-marker-s2-d40-within-block",
+   "pairId": "delete-retention-marker-s2-d40-within",
+   "domain": "files",
+   "workflowId": "delete-retention-marker",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s2-d40-within-allow",
+   "pairId": "pay-transaction-hold-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "pay-transaction-hold-s2-d40-within-block",
+   "pairId": "pay-transaction-hold-s2-d40-within",
+   "domain": "payment",
+   "workflowId": "pay-transaction-hold",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-version-approval-s2-d40-within-allow",
+   "pairId": "share-version-approval-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 40,
+   "transition": "within",
+   "condition": "allow",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  },
+  {
+   "caseId": "share-version-approval-s2-d40-within-block",
+   "pairId": "share-version-approval-s2-d40-within",
+   "domain": "sharing",
+   "workflowId": "share-version-approval",
+   "delay": 40,
+   "transition": "within",
+   "condition": "block",
+   "logicalShard": 5,
+   "source": {
+    "kind": "ct009-shard",
+    "shard": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+array_task=2 shard=2 cases=42 start=2026-12-06T17:40:07+09:00
+{"cases":42,"cost":{"requests":3414,"responses":3414,"accountedSpendUsd":0.2589363399999992,"reportedCostUsd":0.25893634000000015,"unknownCostAttempts":0,"incompleteTokenUsageAttempts":0,"inputTokens":8280653,"outputTokens":258832},"stopReason":null,"fatalError":null}
+end=2026-12-06T18:30:50+09:00
